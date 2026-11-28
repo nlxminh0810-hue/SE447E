@@ -1,4 +1,4 @@
-﻿# Hướng dẫn cài đặt và chạy ENGLISHAI với XAMPP
+# Hướng dẫn cài đặt và chạy ENGLISHAI với XAMPP
 
 Tài liệu này hướng dẫn từ sau khi cài XAMPP đến khi mở được ENGLISHAI trên máy tính Windows. Dự án dùng PHP, MySQL/MariaDB và `mysqli`; không cần Composer.
 
@@ -24,13 +24,23 @@ Tài liệu này hướng dẫn từ sau khi cài XAMPP đến khi mở được
 2. Tạo database tên chính xác `englishai`, chọn collation `utf8mb4_unicode_ci` nếu giao diện yêu cầu, rồi nhấn **Create / Tạo**.
 3. Chọn database `englishai` vừa tạo. Mở tab **Import / Nhập**.
 4. Nhấn **Choose File / Chọn tệp**, chọn `englishai.sql` trong thư mục dự án (ví dụ `C:\xampp\htdocs\ENGLISHAI\englishai.sql`). Để định dạng là **SQL**, kéo xuống cuối trang và nhấn **Import / Nhập** hoặc **Go / Thực hiện**.
-5. Chờ thông báo nhập thành công. Chọn `englishai` ở thanh bên: cần thấy các bảng như `users`, `courses`, `lessons`, `tests`, `questions` và `answers`. Tệp SQL tự tạo/chọn database `englishai`, nhưng tạo database trước giúp dễ kiểm tra kết quả trong phpMyAdmin.
+5. Chờ thông báo nhập thành công. Chọn `englishai` ở thanh bên: cần thấy các bảng như `nguoi_dung`, `khoa_hoc`, `bai_hoc`, `bai_kiem_tra`, `cau_hoi` và `dap_an`. Tệp SQL tự tạo/chọn database `englishai`, nhưng tạo database trước giúp dễ kiểm tra kết quả trong phpMyAdmin.
 
-> Nếu phpMyAdmin báo database đã tồn tại, không nhập đè `englishai.sql` vào DB đang sử dụng. Chạy bước 5 để nâng cấp cột video và cập nhật bài học theo cách giữ lại dữ liệu hiện có.
+> Nếu phpMyAdmin báo database đã tồn tại, không nhập đè `englishai.sql` vào DB đang sử dụng. Dùng script chuyển đổi ở phần dưới để đổi schema và giữ lại dữ liệu hiện có.
+
+### Chuyển database ENGLISHAI đã có sang tên tiếng Việt
+
+Nếu database đã được tạo từ schema cũ, hãy sao lưu trước rồi chạy trong PowerShell tại thư mục dự án:
+
+```powershell
+& "C:\xampp\php\php.exe" public\migrate_database_vietnamese.php
+```
+
+Script đổi tên bảng và cột tại chỗ, giữ dữ liệu hiện có và chỉ chạy được từ dòng lệnh. Không chạy `englishai.sql` để thay thế database đang sử dụng.
 
 ### Xem dữ liệu đã nhập trong phpMyAdmin
 
-Ảnh minh họa đang ở đúng trang **Cấu trúc** của database `englishai`. Cột **Hàng** cho biết số bản ghi ước tính trong từng bảng; ví dụ `courses` là khóa học, `lessons` là bài học, `users` là tài khoản, `questions` là câu hỏi.
+Ảnh minh họa đang ở đúng trang **Cấu trúc** của database `englishai`. Cột **Hàng** cho biết số bản ghi ước tính trong từng bảng; ví dụ `khoa_hoc` là khóa học, `bai_hoc` là bài học, `nguoi_dung` là tài khoản, `cau_hoi` là câu hỏi.
 
 - **Xem nội dung một bảng:** bấm tên bảng ở danh sách bên trái, hoặc bấm **Duyệt** trên cùng hàng với bảng ở trang Cấu trúc. phpMyAdmin sẽ hiện các dòng dữ liệu. Nếu bảng có nhiều dòng, dùng các nút trang/giới hạn số dòng để xem tiếp.
 - **Xem lần lượt tất cả bảng:** lần lượt bấm **Duyệt** trên từng hàng (hoặc mở tên bảng ở cây bên trái rồi chọn tab **Duyệt**). Trang Cấu trúc không có một nút để gộp nội dung mọi bảng vào chung một lưới; mỗi bảng có cột và kiểu dữ liệu khác nhau.
@@ -38,14 +48,14 @@ Tài liệu này hướng dẫn từ sau khi cài XAMPP đến khi mở được
 - **Xem tất cả bản ghi bằng SQL:** chọn database `englishai`, mở tab **SQL**, chạy truy vấn riêng cho từng bảng, ví dụ:
 
   ```sql
-  SELECT * FROM courses;
-  SELECT * FROM lessons;
-  SELECT * FROM users;
+  SELECT * FROM khoa_hoc;
+  SELECT * FROM bai_hoc;
+  SELECT * FROM nguoi_dung;
   ```
 
   Bấm **Thực hiện**. Thay tên bảng để xem dữ liệu khác. Không dùng lệnh `DELETE`, `DROP` hoặc `TRUNCATE` nếu chỉ muốn xem dữ liệu.
 
-Trong ảnh bạn gửi, có dữ liệu ở `answers`, `chat_messages`, `chat_sessions`, `courses`, `course_enrollments`, `lessons`, `questions`, `roles`, `service_packages`, `tests`, `test_results`, `users`, `user_roles` và `vocabulary`. Các bảng có số `0` như `lesson_progress`, `payments`, `transactions`, `user_profiles` hiện chưa có bản ghi.
+Các bảng hiện dùng tên tiếng Việt, ví dụ `dap_an`, `tin_nhan_tro_chuyen`, `phien_tro_chuyen`, `khoa_hoc`, `dang_ky_khoa_hoc`, `bai_hoc`, `cau_hoi`, `cac_vai_tro`, `goi_dich_vu`, `bai_kiem_tra`, `ket_qua_bai_kiem_tra`, `nguoi_dung`, `vai_tro_nguoi_dung` và `tu_vung`.
 ## 4. Cấu hình kết nối MySQL
 
 Mặc định dự án kết nối bằng các giá trị trong `Model/DBConfig.php`:
@@ -65,7 +75,7 @@ Mặc định dự án kết nối bằng các giá trị trong `Model/DBConfig.
 
 ## 6. Chạy ứng dụng trên web
 
-Có hai cách. Nếu bạn đang để mã nguồn tại `E:\ENGLISHAI` như trong IDE, dùng **Cách A**. Nếu đã chép dự án vào `C:\xampp\htdocs\ENGLISHAI`, dùng **Cách B**.
+Có hai cách. Mã nguồn hiện nằm tại `E:\ENGLISHAI`, vì vậy hãy dùng **Cách A**. Ảnh báo `Not Found` khi mở `http://localhost/ENGLISHAI/...` vì thư mục `C:\xampp\htdocs\ENGLISHAI` chưa tồn tại trên máy; URL đó chỉ hoạt động sau khi chép dự án vào đúng thư mục `htdocs` theo **Cách B**.
 
 ### Cách A — chạy trực tiếp từ thư mục E:\ENGLISHAI
 
@@ -87,7 +97,7 @@ Nếu PowerShell báo không tìm thấy `php.exe`, kiểm tra vị trí XAMPP v
 
 ### Cách B — chạy bằng Apache của XAMPP
 
-1. Đặt mã nguồn tại `C:\xampp\htdocs\ENGLISHAI`.
+1. Chép toàn bộ thư mục dự án từ `E:\ENGLISHAI` vào `C:\xampp\htdocs\ENGLISHAI`. Chỉ dùng cách này khi thư mục đó đã tồn tại.
 2. Trong XAMPP Control Panel, nhấn **Start** cho **Apache** và **MySQL**.
 3. Mở trang khóa học:
 
@@ -105,11 +115,33 @@ Thay tiền tố URL theo cách chạy ở trên: `http://127.0.0.1:8080/` cho C
 - Đăng nhập: `?controller=auth&action=login`
 - Chat AI: `?controller=chat`
 - Quản trị: `?controller=admin`
+- Không gian giáo viên: `?controller=teacher`
 
 Tài khoản quản trị mẫu:
 
 - Email: `admin@englishai.com`
 - Mật khẩu: `admin123`
+
+Quyền quản lý bài kiểm tra, câu hỏi và xem kết quả đã được chuyển sang khu vực giáo viên; các mục quản lý tài khoản, khóa học, báo cáo, chatbot và doanh thu vẫn thuộc admin.
+
+Tài khoản giáo viên mẫu:
+
+- Email hoặc tên đăng nhập: `teacher@englishai.com` hoặc `teacher`
+- Mật khẩu: `teacher123`
+
+Nếu đã có database và không muốn nhập lại `englishai.sql`, nhập file `database_teacher_migration.sql` trong phpMyAdmin (chọn database `englishai` trước). File này thêm role/tài khoản giáo viên và chỉ gán cho tài khoản đó những khóa chưa được phân công.
+
+Trong trang bài học, mục Hỏi giáo viên gửi yêu cầu riêng cho giáo viên phụ trách, tách biệt Chat AI. Giáo viên trả lời trong menu Hỗ trợ học viên; học viên tiếp tục hội thoại tại chính bài học đó.
+
+Sau khi bật MySQL của XAMPP, chạy trong PowerShell:
+
+```powershell
+Get-Content .\database_teacher_migration.sql | & 'C:\xampp\mysql\bin\mysql.exe' -u root
+```
+
+Nếu MySQL có mật khẩu, thêm `-p` sau `-u root`.
+
+Sau khi đăng nhập, giáo viên được chuyển tới không gian giáo viên. Tài khoản chỉ xem và sửa bài kiểm tra thuộc các khóa có `teacher_id` trỏ tới tài khoản đó. Khi thêm giáo viên thật, quản trị viên có thể tạo user với role **teacher** trong trang Quản lý tài khoản, rồi gán khóa học cho giáo viên trong phần sửa khóa học.
 
 Hãy đổi mật khẩu mẫu trước khi đưa ứng dụng lên mạng hoặc dùng với dữ liệu thật. Người học có thể tạo tài khoản qua trang đăng ký.
 ## 7. Bật Chat AI (tùy chọn)

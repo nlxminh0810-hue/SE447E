@@ -17,9 +17,13 @@
                 <li><a href="?controller=course">Khóa Học</a></li>
                 <li><a href="?controller=chat">Chat AI</a></li>
                 
-                <?php if (Auth::isLoggedIn()): ?>
+            <li><a href="?controller=course&action=list">Danh sách khóa học</a></li>
+            <?php if (Auth::isLoggedIn()): ?>
                     <?php if (Auth::isAdmin()): ?>
                         <li><a href="?controller=admin">Quản Lý</a></li>
+                    <?php endif; ?>
+                    <?php if (Auth::isTeacher()): ?>
+                        <li><a href="?controller=teacher">Khu vực giáo viên</a></li>
                     <?php endif; ?>
                     <li class="dropdown">
                         <a href="#"><?php echo htmlspecialchars(Auth::getUser()['name'] ?? Auth::getUser()['full_name'] ?? Auth::getUser()['username'] ?? 'Tài khoản'); ?></a>

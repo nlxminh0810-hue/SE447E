@@ -98,7 +98,7 @@ function ensure_db_conversation($conversationId, $title = 'Cuộc trò chuyện 
     return chat_session_row_by_key($conversationId);
 }
 
-function persist_chat_message($sessionDbId, $role, $content) {
+function persist_chat_message($sessionDbId, $roles, $content) {
     global $db;
     if (!ensure_chat_schema()) {
         return false;
@@ -109,7 +109,7 @@ function persist_chat_message($sessionDbId, $role, $content) {
         return false;
     }
 
-    $safeRole = $db->escapeString($role);
+    $safeRole = $db->escapeString($roles);
     $safeContent = $db->escapeString($content);
     return $db->execute("INSERT INTO chat_messages (session_id, role, content) VALUES ('" . (int)$sessionDbId . "', '{$safeRole}', '{$safeContent}')");
 }
@@ -258,7 +258,7 @@ function get_tutor_system_prompt(array $config = []) {
         return trim($config['system_prompt']);
     }
 
-    return 'Bạn là gia sư tiếng Anh ENGLISHAI. Nhiệm vụ của bạn là giúp người học tiếng Anh theo hướng dẫn cụ thể, ngắn gọn, rõ ràng và có tính thực hành. Hãy ưu tiên: (1) giải thích dễ hiểu, (2) cho ví dụ tự nhiên, (3) sửa lỗi ngữ pháp/từ vựng nếu có, (4) đề xuất bài tập ngắn nếu phù hợp. Nếu người dùng hỏi về IELTS, TOEIC, Writing, Speaking, Reading, Listening hoặc lập kế hoạch học, hãy trả lời có cấu trúc từng bước. Nếu không chắc chắn, hãy nói rõ và đề nghị cách kiểm tra tiếp.';
+    return 'Bạn là price sư tiếng Anh ENGLISHAI. Nhiệm vụ của bạn là giúp người học tiếng Anh theo hướng dẫn cụ thể, ngắn gọn, rõ ràng và có tính thực hành. Hãy ưu tiên: (1) giải thích dễ hiểu, (2) cho ví dụ tự nhiên, (3) sửa lỗi ngữ pháp/từ vựng nếu có, (4) đề xuất bài tập ngắn nếu phù hợp. Nếu người dùng hỏi về IELTS, TOEIC, Writing, Speaking, Reading, Listening hoặc lập kế hoạch học, hãy trả lời có cấu trúc từng bước. Nếu không chắc chắn, hãy nói rõ và đề nghị cách kiểm tra tiếp.';
 }
 
 function get_config_chat_provider(array $config) {
@@ -298,8 +298,8 @@ function record_chat_api_error($provider, $message) {
     $chatApiErrors[] = $provider . ': ' . $message;
 }
 
-function normalize_chat_role($role) {
-    return $role === 'assistant' ? 'assistant' : 'user';
+function normalize_chat_role($roles) {
+    return $roles === 'assistant' ? 'assistant' : 'user';
 }
 
 function extract_openai_message_text($data) {

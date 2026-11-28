@@ -36,9 +36,10 @@
                 <?php endif; ?>
 
                 <form method="POST" action="?controller=auth&action=login" class="auth-form">
+                    <?php if (!empty($nextUrl)): ?><input type="hidden" name="next" value="<?php echo htmlspecialchars($nextUrl, ENT_QUOTES, 'UTF-8'); ?>"><?php endif; ?>
                     <div class="form-group form-group-modern">
-                        <label for="login">Username</label>
-                        <input type="text" id="login" name="login" placeholder="Enter your username" required>
+                        <label for="login">Tên đăng nhập hoặc email</label>
+                        <input type="text" id="login" name="login" placeholder="teacher hoặc teacher@englishai.com" autocomplete="username" required>
                     </div>
 
                     <div class="form-group form-group-modern">

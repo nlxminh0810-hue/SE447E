@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../Model/DBConfig.php';
 $mysqli = new mysqli('localhost', 'root', '', 'englishai');
 if ($mysqli->connect_error) {
     die('DB connection failed: ' . $mysqli->connect_error);
@@ -40,13 +41,13 @@ $questions = [
 ];
 
 $testId = 6;
-$existing = $mysqli->query("SELECT COUNT(*) AS c FROM questions WHERE test_id = {$testId}")->fetch_assoc()['c'];
+$existing = Database::queryCompatible($mysqli, "SELECT COUNT(*) AS c FROM questions WHERE test_id = {$testId}")->fetch_assoc()['c'];
 $orderIndex = (int)$existing;
 
 foreach ($questions as $question) {
     $content = $mysqli->real_escape_string($question['content']);
     $sql = "INSERT INTO questions (test_id, content, type, order_index) VALUES ({$testId}, '{$content}', 'single_choice', {$orderIndex})";
-    if (!$mysqli->query($sql)) {
+    if (!Database::queryCompatible($mysqli, $sql)) {
         echo "Insert question failed: " . $mysqli->error . "\n";
         continue;
     }
@@ -54,7 +55,7 @@ foreach ($questions as $question) {
     foreach ($question['options'] as $idx => $option) {
         $opt = $mysqli->real_escape_string($option);
         $isCorrect = $idx === (int)$question['correct'] ? 1 : 0;
-        $mysqli->query("INSERT INTO answers (question_id, content, is_correct) VALUES ({$questionId}, '{$opt}', {$isCorrect})");
+        Database::queryCompatible($mysqli, "INSERT INTO answers (question_id, content, is_correct) VALUES ({$questionId}, '{$opt}', {$isCorrect})");
     }
     $orderIndex++;
 }

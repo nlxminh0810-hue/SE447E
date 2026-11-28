@@ -38,9 +38,9 @@
                 <div class="form-row">
                     <label>Role</label>
                     <select name="role_id">
-                        <option value="">Chọn role</option>
+                        <option value="">Chọn roles</option>
                         <?php foreach ($roleList as $r): ?>
-                            <option value="<?php echo (int)$r['id']; ?>" <?php echo (isset($user) && ($user['role'] == $r['name'])) ? 'selected' : ''; ?>><?php echo htmlspecialchars($r['name']); ?></option>
+                            <option value="<?php echo (int)$r['id']; ?>" <?php echo (isset($user) && ($user['roles'] == $r['name'])) ? 'selected' : ''; ?>><?php echo htmlspecialchars($r['name']); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

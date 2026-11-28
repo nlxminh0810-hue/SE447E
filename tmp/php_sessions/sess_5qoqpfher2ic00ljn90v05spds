@@ -1,0 +1,11 @@
+user_id|s:1:"1";user|a:9:{s:2:"id";s:1:"1";s:8:"username";s:5:"admin";s:9:"full_name";s:15:"ENGLISHAI Admin";s:4:"name";s:15:"ENGLISHAI Admin";s:5:"email";s:19:"admin@englishai.com";s:5:"roles";s:1:"1";s:7:"role_id";s:1:"1";s:9:"role_name";s:5:"admin";s:13:"thumbnail_url";N;}chat_conversations|a:1:{s:16:"c_1795772376_683";a:5:{s:2:"id";s:16:"c_1795772376_683";s:13:"db_session_id";i:8;s:5:"title";s:27:"tôi muốn luyện Writing";s:10:"updated_at";s:19:"2026-11-27 16:39:50";s:8:"messages";a:3:{i:0;a:3:{s:4:"role";s:9:"assistant";s:7:"content";s:128:"Xin chào! Tôi là ENGLISHAI Assistant. Bạn cần luyện kỹ năng nào hôm nay: Reading, Listening, Writing hay Speaking?";s:10:"created_at";s:19:"2026-11-27 16:39:36";}i:1;a:3:{s:4:"role";s:4:"user";s:7:"content";s:27:"tôi muốn luyện Writing";s:10:"created_at";s:19:"2026-11-27 16:39:50";}i:2;a:3:{s:4:"role";s:9:"assistant";s:7:"content";s:979:"Tuyệt vời! Luyện kỹ năng Viết (Writing) là một cách rất hiệu quả để bạn củng cố ngữ pháp và mở rộng vốn từ vựng.
+
+Để mình có thể hỗ trợ bạn tốt nhất, bạn hãy chọn mục tiêu hoặc hình thức luyện tập mà bạn mong muốn nhé:
+
+1. **Viết đoạn văn cơ bản (Daily English):** Viết về các chủ đề quen thuộc (sở thích, công việc, ước mơ...) để cải thiện độ diễn đạt tự nhiên.
+2. **Viết Email công việc (Business Email):** Luyện viết thư cảm ơn, xin việc, trao đổi công việc với đồng nghiệp/đối tác.
+3. **Luyện thi chứng chỉ (IELTS / TOEIC Writing):** Viết bài luận (Essay) hoặc mô tả biểu đồ/thư theo dạng đề thi.
+
+**Cách chúng ta sẽ làm việc:**
+* Bạn viết bài (ngắn hay dài tùy bạn).
+* Mình sẽ **sửa lỗi sai** (ngữ pháp, từ vựng), **gợi ý cách viết hay hơn** (";s:10:"created_at";s:19:"2026-11-27 16:40:21";}}}}chat_active_id|s:16:"c_1795772376_683";lesson_support_csrf|s:64:"7fbc9a8076a3db677c21e9692c8581d33f0ec87c8b80eeb57ce4c97131b436e4";

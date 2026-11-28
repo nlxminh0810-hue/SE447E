@@ -50,7 +50,7 @@ class UserModel {
         return $this->db->insert('users', $data);
     }
 
-    // Gán role cho user
+    // Gán roles cho user
     public function assignRole($userId, $roleId) {
         return $this->db->insert('user_roles', [
             'user_id' => $userId,
@@ -58,12 +58,12 @@ class UserModel {
         ]);
     }
 
-    // Xóa tất cả role của user
+    // Xóa tất cả roles của user
     public function deleteRoles($userId) {
         return $this->db->delete('user_roles', "user_id = '$userId'");
     }
 
-    // Đặt 1 role (thay thế các role hiện có)
+    // Đặt 1 roles (thay thế các roles hiện có)
     public function setRole($userId, $roleId) {
         $this->deleteRoles($userId);
         return $this->assignRole($userId, $roleId);
@@ -111,9 +111,9 @@ class UserModel {
         return false;
     }
 
-    // Lấy user theo role
-    public function getUsersByRole($role) {
-        $sql = "SELECT u.* FROM users u\n                INNER JOIN user_roles ur ON ur.user_id = u.id\n                WHERE ur.role_id = '$role'";
+    // Lấy user theo roles
+    public function getUsersByRole($roles) {
+        $sql = "SELECT u.* FROM users u\n                INNER JOIN user_roles ur ON ur.user_id = u.id\n                WHERE ur.role_id = '$roles'";
         $this->db->execute($sql);
         $data = [];
         while ($row = $this->db->getData()) {
@@ -122,7 +122,7 @@ class UserModel {
         return $data;
     }
 
-    // Lấy users theo tên role (ví dụ 'teacher')
+    // Lấy users theo tên roles (ví dụ 'teacher')
     public function getUsersByRoleName($roleName) {
         $roleName = $this->db->escapeString($roleName);
         $sql = "SELECT u.* FROM users u\n                INNER JOIN user_roles ur ON ur.user_id = u.id\n                INNER JOIN roles r ON r.id = ur.role_id\n                WHERE r.name = '$roleName'";

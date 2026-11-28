@@ -24,7 +24,7 @@ function esc($conn, $value) {
 }
 
 function fetchOne($conn, $sql) {
-    $res = $conn->query($sql);
+    $res = Database::queryCompatible($conn, $sql);
     if ($res && $res->num_rows > 0) {
         return $res->fetch_assoc();
     }
@@ -32,7 +32,7 @@ function fetchOne($conn, $sql) {
 }
 
 function fetchAll($conn, $sql) {
-    $res = $conn->query($sql);
+    $res = Database::queryCompatible($conn, $sql);
     $rows = [];
     if ($res) {
         while ($row = $res->fetch_assoc()) {
@@ -73,7 +73,7 @@ function upsertCourse($conn, $course, $teacherId = null) {
             $sets[] = $key . " = '" . esc($conn, $value) . "'";
         }
         $sql = "UPDATE courses SET " . implode(', ', $sets) . " WHERE id = '" . (int)$existing['id'] . "'";
-        $conn->query($sql);
+        Database::queryCompatible($conn, $sql);
         return (int)$existing['id'];
     }
 
@@ -83,7 +83,7 @@ function upsertCourse($conn, $course, $teacherId = null) {
         $values[] = "'" . esc($conn, $value) . "'";
     }
     $sql = "INSERT INTO courses ({$columns}) VALUES (" . implode(', ', $values) . ")";
-    $conn->query($sql);
+    Database::queryCompatible($conn, $sql);
     return (int)$conn->insert_id;
 }
 
@@ -127,7 +127,7 @@ function upsertLesson($conn, $courseId, $lesson) {
             $sets[] = $key . " = '" . esc($conn, $value) . "'";
         }
         $sql = "UPDATE lessons SET " . implode(', ', $sets) . " WHERE id = '" . (int)$existing['id'] . "'";
-        $conn->query($sql);
+        Database::queryCompatible($conn, $sql);
         return (int)$existing['id'];
     }
 
@@ -137,7 +137,7 @@ function upsertLesson($conn, $courseId, $lesson) {
         $values[] = "'" . esc($conn, $value) . "'";
     }
     $sql = "INSERT INTO lessons ({$columns}) VALUES (" . implode(', ', $values) . ")";
-    $conn->query($sql);
+    Database::queryCompatible($conn, $sql);
     return (int)$conn->insert_id;
 }
 
@@ -145,7 +145,7 @@ function removePlaceholderLessons($conn, $courseId, $titles) {
     $escaped = [];
     foreach ($titles as $title) $escaped[] = "'" . esc($conn, $title) . "'";
     if (!$escaped) return;
-    $conn->query("DELETE FROM lessons WHERE course_id = '" . (int)$courseId . "' AND title IN (" . implode(', ', $escaped) . ")");
+    Database::queryCompatible($conn, "DELETE FROM lessons WHERE course_id = '" . (int)$courseId . "' AND title IN (" . implode(', ', $escaped) . ")");
 }
 
 function findCourseVideoUrl($title) {
@@ -175,7 +175,7 @@ function upsertTest($conn, $courseId, $lessonId, $test) {
             $sets[] = $key . " = '" . esc($conn, $value) . "'";
         }
         $sql = "UPDATE tests SET " . implode(', ', $sets) . " WHERE id = '" . (int)$existing['id'] . "'";
-        $conn->query($sql);
+        Database::queryCompatible($conn, $sql);
         return (int)$existing['id'];
     }
 
@@ -185,7 +185,7 @@ function upsertTest($conn, $courseId, $lessonId, $test) {
         $values[] = "'" . esc($conn, $value) . "'";
     }
     $sql = "INSERT INTO tests ({$columns}) VALUES (" . implode(', ', $values) . ")";
-    $conn->query($sql);
+    Database::queryCompatible($conn, $sql);
     return (int)$conn->insert_id;
 }
 
@@ -205,7 +205,7 @@ function upsertQuestion($conn, $testId, $question) {
             $sets[] = $key . " = '" . esc($conn, $value) . "'";
         }
         $sql = "UPDATE questions SET " . implode(', ', $sets) . " WHERE id = '" . (int)$existing['id'] . "'";
-        $conn->query($sql);
+        Database::queryCompatible($conn, $sql);
         return (int)$existing['id'];
     }
 
@@ -215,12 +215,12 @@ function upsertQuestion($conn, $testId, $question) {
         $values[] = "'" . esc($conn, $value) . "'";
     }
     $sql = "INSERT INTO questions ({$columns}) VALUES (" . implode(', ', $values) . ")";
-    $conn->query($sql);
+    Database::queryCompatible($conn, $sql);
     return (int)$conn->insert_id;
 }
 
 function replaceAnswers($conn, $questionId, $answers) {
-    $conn->query("DELETE FROM answers WHERE question_id = '" . (int)$questionId . "'");
+    Database::queryCompatible($conn, "DELETE FROM answers WHERE question_id = '" . (int)$questionId . "'");
     foreach ($answers as $answer) {
         $data = [
             'question_id' => (int)$questionId,
@@ -233,14 +233,14 @@ function replaceAnswers($conn, $questionId, $answers) {
             $values[] = "'" . esc($conn, $value) . "'";
         }
         $sql = "INSERT INTO answers ({$columns}) VALUES (" . implode(', ', $values) . ")";
-        $conn->query($sql);
+        Database::queryCompatible($conn, $sql);
     }
 }
 
 $teacherId = findTeacherId($conn);
-$schemaResult = $conn->query("SHOW COLUMNS FROM courses LIKE 'promo_video_url'");
+$schemaResult = Database::queryCompatible($conn, "SHOW COLUMNS FROM courses LIKE 'promo_video_url'");
 if (!$schemaResult || $schemaResult->num_rows === 0) {
-    if (!$conn->query("ALTER TABLE courses ADD COLUMN promo_video_url VARCHAR(500) NULL AFTER thumbnail_url")) {
+    if (!Database::queryCompatible($conn, "ALTER TABLE courses ADD COLUMN promo_video_url VARCHAR(500) NULL AFTER thumbnail_url")) {
         exit('Cannot add courses.promo_video_url: ' . htmlspecialchars($conn->error));
     }
 }

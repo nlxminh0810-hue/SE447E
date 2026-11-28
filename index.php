@@ -1,5 +1,12 @@
 <?php
 
+$sessionPath = __DIR__ . '/tmp/php_sessions';
+if (!is_dir($sessionPath)) {
+    mkdir($sessionPath, 0770, true);
+}
+if (is_dir($sessionPath) && is_writable($sessionPath)) {
+    session_save_path($sessionPath);
+}
 session_start();
 
 // Load environment variables from .env (if present)
@@ -15,11 +22,16 @@ $db = new Database;
 $db->connect();
 
 // Lấy controller từ URL
-$controller = isset($_GET['controller']) ? $_GET['controller'] : 'home';
+$controller = isset($_GET['controller']) ? $_GET['controller'] : 'course';
 $action = isset($_GET['action']) ? $_GET['action'] : 'index';
 
 // Routing
 switch($controller) {
+
+    case 'home': {
+        header('Location: ?controller=course');
+        exit;
+    }
 
     // Auth Controller - Đăng nhập, Đăng ký
     case 'auth': {
@@ -58,6 +70,12 @@ switch($controller) {
     case 'admin': {
         Auth::requireAdmin();
         require_once 'Controller/admin/index.php';
+        break;
+    }
+
+    case 'teacher': {
+        Auth::requireTeacher();
+        require_once 'Controller/teacher/index.php';
         break;
     }
 

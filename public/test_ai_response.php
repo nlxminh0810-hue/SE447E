@@ -13,7 +13,7 @@ $db->connect();
 require_once __DIR__ . '/../Controller/chat/index.php';
 
 $prompt = isset($argv[1]) ? $argv[1] : 'Hello, please introduce yourself briefly as an English tutor.';
-$conv = [ ['role' => 'user', 'content' => $prompt] ];
+$conv = [ ['roles' => 'user', 'content' => $prompt] ];
 
 $reply = generate_ai_response($prompt, $conv);
 echo json_encode(['ok' => true, 'reply' => $reply], JSON_UNESCAPED_UNICODE);

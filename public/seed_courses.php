@@ -25,7 +25,7 @@ $inserted = 0;
 foreach ($samples as $s) {
     $title = $conn->real_escape_string($s['title']);
     // skip if exists
-    $res = $conn->query("SELECT id FROM courses WHERE title = '{$title}' LIMIT 1");
+    $res = Database::queryCompatible($conn, "SELECT id FROM courses WHERE title = '{$title}' LIMIT 1");
     if ($res && $res->num_rows > 0) {
         echo "<p>Skipped existing: " . htmlspecialchars($s['title']) . "</p>";
         continue;
@@ -35,7 +35,7 @@ foreach ($samples as $s) {
     $level = $conn->real_escape_string($s['level']);
     $thumb = $conn->real_escape_string($s['thumbnail_url']);
     $sql = "INSERT INTO courses (title, description, price, level, thumbnail_url, status, created_at, updated_at) VALUES ('{$title}','{$desc}', '{$price}', '{$level}', '{$thumb}', 1, NOW(), NOW())";
-    if ($conn->query($sql)) {
+    if (Database::queryCompatible($conn, $sql)) {
         $inserted++;
         echo "<p>Inserted: " . htmlspecialchars($s['title']) . "</p>";
     } else {

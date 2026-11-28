@@ -142,11 +142,6 @@
                 <p>Cập nhật thông tin khóa học, trạng thái xuất bản, giá bán và nội dung.</p>
                 <span>Xem chi tiết &rarr;</span>
             </a>
-            <a class="admin-shortcut-card" href="?controller=admin&action=tests">
-                <h3>📝 Quản lý Đề thi</h3>
-                <p>Quản lý danh sách các bài kiểm tra, câu hỏi và xem kết quả của học viên.</p>
-                <span>Xem chi tiết &rarr;</span>
-            </a>
             <a class="admin-shortcut-card" href="?controller=admin&action=reports">
                 <h3>📊 Báo cáo & Thống kê</h3>
                 <p>Xem số liệu tổng quan chi tiết và xuất báo cáo dữ liệu của hệ thống.</p>

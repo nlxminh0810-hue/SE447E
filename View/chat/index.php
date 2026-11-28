@@ -82,20 +82,20 @@
         input.style.height = Math.min(input.scrollHeight, 180) + 'px';
     }
 
-    function renderMessage(role, content) {
+    function renderMessage(roles, content) {
         const row = document.createElement('article');
-        row.className = 'chat-message-row ' + (role === 'user' ? 'user' : 'assistant');
+        row.className = 'chat-message-row ' + (roles === 'user' ? 'user' : 'assistant');
 
         const avatar = document.createElement('div');
         avatar.className = 'chat-avatar';
-        avatar.textContent = role === 'user' ? 'U' : 'AI';
+        avatar.textContent = roles === 'user' ? 'U' : 'AI';
 
         const bubble = document.createElement('div');
         bubble.className = 'chat-bubble';
 
         const roleNode = document.createElement('div');
         roleNode.className = 'chat-role';
-        roleNode.textContent = role === 'user' ? 'Bạn' : 'Assistant';
+        roleNode.textContent = roles === 'user' ? 'Bạn' : 'Assistant';
 
         const contentNode = document.createElement('div');
         contentNode.className = 'chat-content';

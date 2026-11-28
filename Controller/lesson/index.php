@@ -207,6 +207,21 @@ $action = isset($_GET['action']) ? $_GET['action'] : 'index';
 
 switch($action) {
 
+    case 'support': {
+        Auth::requireLogin();
+        $requestId=(int)($_GET['id']??0); $userId=(int)($_SESSION['user']['id']??0); $lessonId=(int)($_GET['lesson_id']??0);
+        $db->execute("SELECT sr.*,u.full_name teacher_name,c.title course_title,l.title lesson_title FROM teacher_support_requests sr JOIN users u ON u.id=sr.teacher_id JOIN courses c ON c.id=sr.course_id LEFT JOIN lessons l ON l.id=sr.lesson_id WHERE sr.id='{$requestId}' AND sr.student_id='{$userId}' LIMIT 1");
+        $activeSupport=$db->getData(); if(!$activeSupport){http_response_code(404);die('Không tìm thấy yêu cầu hỗ trợ của bạn.');}
+        if($_SERVER['REQUEST_METHOD']==='POST'){
+            if(!hash_equals($_SESSION['lesson_support_csrf']??'',(string)($_POST['csrf_token']??''))){http_response_code(400);die('Phiên biểu mẫu hết hạn. Hãy tải lại.');}
+            $message=trim($_POST['message']??''); if($message!==''){$db->execute("INSERT INTO teacher_support_messages(request_id,sender_id,message) VALUES ('{$requestId}','{$userId}','".$db->escapeString($message)."')");$db->execute("UPDATE teacher_support_requests SET status='open' WHERE id='{$requestId}'");}
+            header('Location: ?controller=lesson&action=support&id='.$requestId.'&lesson_id='.$lessonId);exit;
+        }
+        $db->execute("SELECT m.*,u.full_name sender_name FROM teacher_support_messages m JOIN users u ON u.id=m.sender_id WHERE m.request_id='{$requestId}' ORDER BY m.id");$supportMessages=[];while($m=$db->getData()){$supportMessages[]=$m;}
+        $supportCsrfToken=$_SESSION['lesson_support_csrf']??'';$supportLessonId=$lessonId;require 'View/lesson/support_thread.php';break;
+    }
+
+
     // Danh sách bài học của khóa học
     case 'index':
     default: {
@@ -234,6 +249,7 @@ switch($action) {
         break;
     }
 
+
     // Chi tiết bài học
     case 'view': {
         $lessonId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
@@ -256,6 +272,36 @@ switch($action) {
                 header('Location: ' . get_course_lesson_url($lesson['course_id']));
                 exit;
         }
+        $supportSent = isset($_GET['support_sent']);
+        $supportError = '';
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['lesson_support'] ?? '') === '1') {
+            $subject = trim($_POST['subject'] ?? '');
+            $message = trim($_POST['message'] ?? '');
+            if ($subject === '' || $message === '') {
+                $supportError = 'Hãy nhập tiêu đề và nội dung cần hỏi.';
+            } elseif (!hash_equals($_SESSION['lesson_support_csrf'] ?? '', (string)($_POST['csrf_token'] ?? ''))) {
+                $supportError = 'Phiên biểu mẫu đã hết hạn. Hãy tải lại trang rồi gửi lại.';
+            } else {
+                $db->execute("SELECT teacher_id FROM courses WHERE id='" . (int)$lesson['course_id'] . "' LIMIT 1");
+                $courseOwner = $db->getData();
+                $teacherId = (int)($courseOwner['teacher_id'] ?? 0);
+                $db->execute("SELECT u.id FROM users u JOIN user_roles ur ON ur.user_id=u.id JOIN roles r ON r.id=ur.role_id WHERE u.id='{$teacherId}' AND r.name='teacher' AND u.status=1 LIMIT 1");
+                if (!$db->getData()) {
+                    $supportError = 'Khóa học này chưa được gán giáo viên. Vui lòng liên hệ quản trị viên.';
+                } else {
+                    $subject = $db->escapeString(mb_substr($subject, 0, 200));
+                    $courseId = (int)$lesson['course_id'];
+                    $db->execute("INSERT INTO teacher_support_requests(student_id,teacher_id,course_id,lesson_id,subject) VALUES ('".(int)$userId."','{$teacherId}','{$courseId}','{$lessonId}','{$subject}')");
+                    $requestId = $db->getInsertId();
+                    $db->execute("INSERT INTO teacher_support_messages(request_id,sender_id,message) VALUES ('{$requestId}','".(int)$userId."','".$db->escapeString($message)."')");
+            header('Location: ?controller=lesson&action=view&id='.$lessonId.'&support_sent=1#teacher-support'); exit;
+                }
+            }
+        }
+        if (empty($_SESSION['lesson_support_csrf'])) { $_SESSION['lesson_support_csrf'] = bin2hex(random_bytes(32)); }
+        $lessonSupportToken = $_SESSION['lesson_support_csrf'];
+        $db->execute("SELECT sr.*,u.full_name teacher_name,(SELECT message FROM teacher_support_messages WHERE request_id=sr.id ORDER BY id DESC LIMIT 1) last_message FROM teacher_support_requests sr JOIN users u ON u.id=sr.teacher_id WHERE sr.student_id='".(int)$userId."' AND sr.lesson_id='{$lessonId}' ORDER BY sr.updated_at DESC");
+        $lessonSupportRequests=[]; while($supportRow=$db->getData()){$lessonSupportRequests[]=$supportRow;}
         require_once 'View/lesson/view.php';
         break;
     }

@@ -12,10 +12,10 @@ if (!$apiKey) {
 
 $payloadInput = [];
 $payloadInput[] = [
-    'role' => 'system',
+    'roles' => 'system',
     'content' => [['type' => 'input_text', 'text' => 'You are a tester. Reply briefly.']],
 ];
-$payloadInput[] = ['role' => 'user', 'content' => [['type' => 'input_text', 'text' => 'Say hello']]];
+$payloadInput[] = ['roles' => 'user', 'content' => [['type' => 'input_text', 'text' => 'Say hello']]];
 
 $ch = curl_init('https://api.openai.com/v1/responses');
 curl_setopt_array($ch, [

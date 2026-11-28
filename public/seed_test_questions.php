@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../Model/DBConfig.php';
 $mysqli = new mysqli('localhost', 'root', '', 'englishai');
 if ($mysqli->connect_error) {
     die('DB connection failed: ' . $mysqli->connect_error);
@@ -33,7 +34,7 @@ $questionsByTest = [
 ];
 
 foreach ($questionsByTest as $testId => $questions) {
-    $countResult = $mysqli->query("SELECT COUNT(*) AS c FROM questions WHERE test_id = {$testId}");
+    $countResult = Database::queryCompatible($mysqli, "SELECT COUNT(*) AS c FROM questions WHERE test_id = {$testId}");
     $existingCount = (int) $countResult->fetch_assoc()['c'];
 
     if ($existingCount >= 10) {
@@ -44,7 +45,7 @@ foreach ($questionsByTest as $testId => $questions) {
     $orderIndex = $existingCount;
     foreach ($questions as $question) {
         $content = $mysqli->real_escape_string($question['content']);
-        if (!$mysqli->query("INSERT INTO questions (test_id, content, type, order_index) VALUES ({$testId}, '{$content}', 'single_choice', {$orderIndex})")) {
+        if (!Database::queryCompatible($mysqli, "INSERT INTO questions (test_id, content, type, order_index) VALUES ({$testId}, '{$content}', 'single_choice', {$orderIndex})")) {
             echo "Failed insert question for test {$testId}: " . $mysqli->error . "\n";
             continue;
         }
@@ -53,7 +54,7 @@ foreach ($questionsByTest as $testId => $questions) {
         foreach ($question['options'] as $idx => $option) {
             $optionText = $mysqli->real_escape_string($option);
             $isCorrect = $idx === (int) $question['correct'] ? 1 : 0;
-            $mysqli->query("INSERT INTO answers (question_id, content, is_correct) VALUES ({$questionId}, '{$optionText}', {$isCorrect})");
+            Database::queryCompatible($mysqli, "INSERT INTO answers (question_id, content, is_correct) VALUES ({$questionId}, '{$optionText}', {$isCorrect})");
         }
 
         $orderIndex++;

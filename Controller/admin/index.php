@@ -1,7 +1,5 @@
 <?php
 
-// Admin Controller - Quản lý toàn bộ hệ thống
-
 Auth::requireAdmin();
 
 $action = isset($_GET['action']) ? $_GET['action'] : 'index';
@@ -54,8 +52,8 @@ switch($action) {
 
     // Quản lý user
     case 'users': {
-        // Fetch users with role info
-        $sql = "SELECT u.id, u.email, u.full_name AS name, u.status, u.created_at AS joined_at, r.name AS role
+        // Fetch users with roles info
+        $sql = "SELECT u.id, u.email, u.full_name AS name, u.status, u.created_at AS joined_at, r.name AS roles
                 FROM users u
                 LEFT JOIN user_roles ur ON ur.user_id = u.id
                 LEFT JOIN roles r ON r.id = ur.role_id
@@ -65,7 +63,7 @@ switch($action) {
         while ($row = $db->getData()) {
             $row['status'] = ($row['status'] == 1) ? 'active' : 'inactive';
             $row['last_login'] = isset($row['last_login']) ? $row['last_login'] : '';
-            $row['role'] = $row['role'] ?? 'user';
+            $row['roles'] = $row['roles'] ?? 'user';
             $users[] = $row;
         }
 
@@ -298,6 +296,10 @@ switch($action) {
     // Manage questions for a test
     case 'questions': {
         $testId = isset($_GET['test_id']) ? (int)$_GET['test_id'] : 0;
+        if ($testId <= 0) {
+            header('Location: ?controller=admin&action=tests');
+            exit;
+        }
         $questions = [];
         $test = null;
         if ($testId) {

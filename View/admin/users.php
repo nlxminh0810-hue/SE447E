@@ -21,7 +21,7 @@
             </div>
             <div class="admin-toolbar-actions">
                 <input type="search" placeholder="Tìm theo tên hoặc email..." aria-label="Tìm kiếm người dùng" data-user-search>
-                <select aria-label="Lọc vai trò" data-user-role-filter>
+                <select aria-label="Lọc vai trò" data-user-roles-filter>
                     <option value="">Tất cả vai trò</option>
                     <option value="admin">admin</option>
                     <option value="teacher">teacher</option>
@@ -45,18 +45,18 @@
                         <th>Email</th>
                         <th>Role</th>
                         <th>Trạng thái</th>
-                        <th>Ngày tham gia</th>
+                        <th>Ngày tham price</th>
                         <th>Lần đăng nhập cuối</th>
                         <th>Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($users as $user): ?>
-                        <tr data-user-row data-name="<?php echo htmlspecialchars(strtolower($user['name']), ENT_QUOTES, 'UTF-8'); ?>" data-email="<?php echo htmlspecialchars(strtolower($user['email']), ENT_QUOTES, 'UTF-8'); ?>" data-role="<?php echo htmlspecialchars(strtolower($user['role']), ENT_QUOTES, 'UTF-8'); ?>" data-status="<?php echo htmlspecialchars(strtolower($user['status']), ENT_QUOTES, 'UTF-8'); ?>">
+                        <tr data-user-row data-name="<?php echo htmlspecialchars(strtolower($user['name']), ENT_QUOTES, 'UTF-8'); ?>" data-email="<?php echo htmlspecialchars(strtolower($user['email']), ENT_QUOTES, 'UTF-8'); ?>" data-roles="<?php echo htmlspecialchars(strtolower($user['roles']), ENT_QUOTES, 'UTF-8'); ?>" data-status="<?php echo htmlspecialchars(strtolower($user['status']), ENT_QUOTES, 'UTF-8'); ?>">
                             <td>#<?php echo (int) $user['id']; ?></td>
                             <td><?php echo htmlspecialchars($user['name']); ?></td>
                             <td><?php echo htmlspecialchars($user['email']); ?></td>
-                            <td><span class="tag role-<?php echo htmlspecialchars($user['role']); ?>"><?php echo htmlspecialchars($user['role']); ?></span></td>
+                            <td><span class="tag roles-<?php echo htmlspecialchars($user['roles']); ?>"><?php echo htmlspecialchars($user['roles']); ?></span></td>
                             <td><span class="tag status-<?php echo htmlspecialchars($user['status']); ?>"><?php echo htmlspecialchars($user['status']); ?></span></td>
                             <td><?php echo htmlspecialchars($user['joined_at']); ?></td>
                             <td><?php echo htmlspecialchars($user['last_login']); ?></td>

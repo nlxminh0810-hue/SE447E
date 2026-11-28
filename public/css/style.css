@@ -3099,6 +3099,55 @@ body.with-sidebar {
     overflow-x: auto;
 }
 
+/* Teacher assessment forms */
+.teacher-form {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 760px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.teacher-form > label:not(.teacher-correct) {
+    margin-top: 0.45rem;
+    color: #263247;
+    font-weight: 650;
+}
+.teacher-form > input:not([type="hidden"]),
+.teacher-form > textarea,
+.teacher-form > select {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #111827;
+    font: inherit;
+}
+.teacher-form > textarea { min-height: 100px; resize: vertical; }
+.teacher-form .teacher-correct {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #334155;
+}
+.teacher-form .teacher-correct input { width: auto; }
+.teacher-form-actions { display: flex; gap: 0.7rem; margin-top: 0.75rem; }
+.lesson-teacher-support { margin: 1.5rem 0; padding: 1.4rem; border: 1px solid #dce6f2; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(20,45,80,.06); }
+.lesson-support-heading h2 { margin: .45rem 0; color: #172554; }
+.lesson-support-heading p { color: #64748b; margin-top: 0; }
+.lesson-support-form { max-width: none; padding: 1rem; border: 1px solid #e2e8f0; }
+.lesson-support-success,.lesson-support-error { padding: .75rem 1rem; border-radius: 8px; }
+.lesson-support-success { color: #166534; background: #f0fdf4; }
+.lesson-support-error { color: #991b1b; background: #fef2f2; }
+.lesson-support-list { display: grid; gap: .7rem; }
+.lesson-support-list a,.teacher-support-thread { display: block; padding: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; color: inherit; text-decoration: none; }
+.lesson-support-list span,.teacher-support-message small { display: block; color: #64748b; font-size: .85rem; margin-top: .25rem; }
+.teacher-support-thread { margin-top: 1.5rem; background: #fff; }
+.teacher-support-messages { display: grid; gap: .75rem; margin: 1rem 0; }
+.teacher-support-message { padding: .85rem 1rem; border-radius: 9px; background: #f8fafc; }
+
 .admin-table {
     width: 100%;
     border-collapse: collapse;

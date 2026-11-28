@@ -103,6 +103,13 @@
                 </div>
             </aside>
         </section>
+        <section class="lesson-teacher-support" id="teacher-support">
+            <div class="lesson-support-heading"><div><span class="course-tag">HỖ TRỢ TỪ GIÁO VIÊN</span><h2>Hỏi giáo viên về bài học này</h2><p>Câu hỏi được gửi riêng cho giáo viên phụ trách khóa học, tách biệt với cuộc trò chuyện AI.</p></div></div>
+            <?php if (!empty($supportSent)): ?><p class="lesson-support-success">Đã gửi câu hỏi tới giáo viên phụ trách.</p><?php endif; ?>
+            <?php if (!empty($supportError)): ?><p class="lesson-support-error"><?php echo htmlspecialchars($supportError); ?></p><?php endif; ?>
+            <form method="post" class="teacher-form lesson-support-form"><input type="hidden" name="lesson_support" value="1"><input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($lessonSupportToken); ?>"><label for="support-subject">Tiêu đề</label><input id="support-subject" name="subject" maxlength="200" required placeholder="Ví dụ: Em chưa hiểu phần thì hiện tại hoàn thành"><label for="support-message">Nội dung câu hỏi</label><textarea id="support-message" name="message" rows="4" maxlength="5000" required placeholder="Mô tả chỗ bạn đang vướng..."></textarea><div class="teacher-form-actions"><button class="btn btn-primary" type="submit">Gửi riêng cho giáo viên</button><a class="btn btn-secondary" href="?controller=teacher&action=support">Xem hỗ trợ đã gửi</a></div></form>
+            <?php if (!empty($lessonSupportRequests)): ?><h3>Trao đổi về bài học này</h3><div class="lesson-support-list"><?php foreach ($lessonSupportRequests as $request): ?><a href="?controller=lesson&action=support&id=<?php echo (int)$request['id']; ?>&lesson_id=<?php echo (int)$lesson['id']; ?>#teacher-support"><strong><?php echo htmlspecialchars($request['subject']); ?></strong><span><?php echo htmlspecialchars($request['status']); ?> · <?php echo htmlspecialchars($request['teacher_name']); ?></span><p><?php echo htmlspecialchars(mb_strimwidth((string)$request['last_message'],0,180,'…','UTF-8')); ?></p></a><?php endforeach; ?></div><?php endif; ?>
+        </section>
     </div>
 </div>
 

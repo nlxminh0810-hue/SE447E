@@ -5,6 +5,10 @@
 $userModel = new UserModel($db);
 $error = '';
 $success = '';
+$nextUrl = trim((string)($_POST['next'] ?? $_GET['next'] ?? ''));
+if (!preg_match('/^\\?controller=[a-zA-Z0-9_-]+(?:&[a-zA-Z0-9_-]+=[^&\\r\\n]*)*$/', $nextUrl)) {
+    $nextUrl = '';
+}
 
 $action = isset($_GET['action']) ? $_GET['action'] : 'index';
 
@@ -14,6 +18,7 @@ switch($action) {
     case 'login': {
         if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $login = trim($_POST['login'] ?? '');
+            $login = $db->escapeString($login);
             $password = $_POST['password'] ?? '';
 
             if ($login === '' || $password === '') {
@@ -32,12 +37,14 @@ switch($action) {
                             'full_name' => $user['full_name'],
                             'name' => $user['full_name'] ?? $user['username'],
                             'email' => $user['email'],
-                            'role' => $user['role_id'] ?? null,
+                            'roles' => $user['role_id'] ?? null,
                             'role_id' => $user['role_id'] ?? null,
                             'role_name' => $user['role_name'] ?? null,
                             'avatar_url' => $user['avatar_url'] ?? null
                         ];
-                        header('Location: ?controller=course');
+                        $isTeacher = (($user['role_id'] ?? null) == 3) || (($user['role_name'] ?? '') === 'teacher');
+                        $destination = $nextUrl ?: ($isTeacher ? '?controller=teacher' : (Auth::isAdmin() ? '?controller=admin' : '?controller=course'));
+                        header('Location: ' . $destination);
                         exit;
                     }
                 } else {

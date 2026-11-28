@@ -11,7 +11,7 @@ if (!$apiKey) {
 
 $payload = [
     'system_instruction' => [ 'parts' => [['text' => 'You are a tester. Reply with OK']]],
-    'contents' => [ ['role' => 'user', 'parts' => [['text' => 'Hello from test']]] ],
+    'contents' => [ ['roles' => 'user', 'parts' => [['text' => 'Hello from test']]] ],
     'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 200],
 ];
 
