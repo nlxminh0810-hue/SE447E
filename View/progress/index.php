@@ -106,10 +106,16 @@
                             <div class="skill-item">
                                 <div class="skill-row">
                                     <span><?php echo htmlspecialchars($skill['name']); ?></span>
-                                    <strong><?php echo (int) $skill['percent']; ?>%</strong>
+                                    <strong>
+                                        <?php if ($skill['total'] > 0): ?>
+                                            <?php echo (int)$skill['percent']; ?>% <small>(<?php echo (int)$skill['completed']; ?>/<?php echo (int)$skill['total']; ?> bài học)</small>
+                                        <?php else: ?>
+                                            <small>Chưa có nội dung</small>
+                                        <?php endif; ?>
+                                    </strong>
                                 </div>
                                 <div class="progress-track">
-                                    <div class="progress-fill" style="width: <?php echo (int) $skill['percent']; ?>%;"></div>
+                                    <div class="progress-fill" style="width: <?php echo (int)($skill['percent'] ?? 0); ?>%;"></div>
                                 </div>
                             </div>
                         <?php endforeach; ?>

@@ -21,7 +21,6 @@ $learningOverview = [
 ];
 
 $activeCourses = [];
-$skillCourses = ['Reading' => 0, 'Listening' => 0, 'Writing' => 0, 'Speaking' => 0];
 $courseRows = [];
 while ($row = $db->getData()) {
     $courseRows[] = $row;
@@ -42,14 +41,58 @@ foreach ($courseRows as $course) {
         'score' => $course['avg_score'] !== null ? (float)$course['avg_score'] : 0,
     ];
 
-    foreach ($skillCourses as $skill => $percent) {
-        if (strcasecmp($course['title'], $skill . ' Skills') === 0) {
-            $skillCourses[$skill] = $courseProgress;
-        }
-    }
 }
 $db->execute("SELECT COALESCE(ROUND(AVG(score),0),0) avg_score FROM test_results WHERE user_id='{$userId}'");
 $learningOverview['avgScore'] = (int)($db->getData()['avg_score'] ?? 0);
+
+$skillNames = ['Reading', 'Listening', 'Writing', 'Speaking'];
+$skillTotals = [];
+foreach ($skillNames as $skillName) {
+    $skillTotals[$skillName] = ['completed' => 0, 'total' => 0];
+}
+
+$db->execute("SELECT c.title course_title,l.id lesson_id,l.title lesson_title,l.type lesson_type,l.description lesson_description,l.content lesson_content,lp.completed FROM courses c JOIN course_enrollments e ON e.course_id=c.id AND e.user_id='{$userId}' AND e.status IN ('active','completed') JOIN lessons l ON l.course_id=c.id AND l.status=1 LEFT JOIN lesson_progress lp ON lp.lesson_id=l.id AND lp.user_id='{$userId}'");
+while ($lessonRow = $db->getData()) {
+    $lessonContent = json_decode((string)($lessonRow['lesson_content'] ?? ''), true);
+    $lessonType = $lessonRow['lesson_type'] ?? '';
+    $lessonDescription = $lessonRow['lesson_description'] ?? '';
+    if (is_array($lessonContent)) {
+        $lessonType = $lessonContent['type'] ?? $lessonType;
+        $topics = is_array($lessonContent['topics'] ?? null) ? $lessonContent['topics'] : [];
+        $lessonDescription .= ' ' . ($lessonContent['description'] ?? '') . ' ' . implode(' ', $topics);
+    }
+
+    $courseTitle = trim((string)$lessonRow['course_title']);
+    $lessonTitle = trim((string)$lessonRow['lesson_title']);
+    $lessonText = strtolower($lessonTitle . ' ' . $lessonType . ' ' . $lessonDescription);
+    $lessonSkills = [];
+
+    foreach ($skillNames as $skillName) {
+        if (strcasecmp($courseTitle, $skillName . ' Skills') === 0) {
+            $lessonSkills[] = $skillName;
+        }
+    }
+    if (!$lessonSkills) {
+        $skillPatterns = [
+            'Reading' => '/\b(reading|read|skimming|scanning)\b/i',
+            'Listening' => '/\b(listening|listen|audio|dictation)\b/i',
+            'Writing' => '/\b(writing|write|paragraph|essay|sentence building)\b/i',
+            'Speaking' => '/\b(speaking|speak|pronunciation|conversation|role[- ]?play|communication)\b/i',
+        ];
+        foreach ($skillPatterns as $skillName => $pattern) {
+            if (preg_match($pattern, $lessonText)) {
+                $lessonSkills[] = $skillName;
+            }
+        }
+    }
+
+    foreach ($lessonSkills as $skillName) {
+        $skillTotals[$skillName]['total']++;
+        if ((int)($lessonRow['completed'] ?? 0) === 1) {
+            $skillTotals[$skillName]['completed']++;
+        }
+    }
+}
 
 $weeklyPlan = [
     ['day' => 'Thứ 2', 'task' => 'TOEIC Reading Practice', 'status' => 'done'],
@@ -68,8 +111,16 @@ while ($row = $db->getData()) {
 }
 
 $skillProgress = [];
-foreach ($skillCourses as $skill => $percent) {
-    $skillProgress[] = ['name' => $skill, 'percent' => $percent];
+foreach ($skillTotals as $skill => $totals) {
+    $percent = $totals['total'] > 0
+        ? (int)round(($totals['completed'] / $totals['total']) * 100)
+        : null;
+    $skillProgress[] = [
+        'name' => $skill,
+        'percent' => $percent,
+        'completed' => $totals['completed'],
+        'total' => $totals['total'],
+    ];
 }
 
 require_once 'View/progress/index.php';
