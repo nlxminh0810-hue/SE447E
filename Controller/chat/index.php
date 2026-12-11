@@ -254,11 +254,11 @@ function format_chat_display_text($text) {
 }
 
 function get_tutor_system_prompt(array $config = []) {
-    if (!empty($config['system_prompt'])) {
-        return trim($config['system_prompt']);
-    }
+    $prompt = !empty($config['system_prompt'])
+        ? trim($config['system_prompt'])
+        : 'Bạn là gia sư tiếng Anh ENGLISHAI. Hãy giúp người học bằng hướng dẫn rõ ràng, dễ hiểu và có tính thực hành. Ưu tiên giải thích, ví dụ tự nhiên, sửa lỗi ngôn ngữ và bài tập ngắn khi phù hợp. Với IELTS, TOEIC, Writing, Speaking, Reading, Listening hoặc kế hoạch học, hãy trình bày có cấu trúc. Nếu không chắc chắn, hãy nói rõ.';
 
-    return 'Bạn là price sư tiếng Anh ENGLISHAI. Nhiệm vụ của bạn là giúp người học tiếng Anh theo hướng dẫn cụ thể, ngắn gọn, rõ ràng và có tính thực hành. Hãy ưu tiên: (1) giải thích dễ hiểu, (2) cho ví dụ tự nhiên, (3) sửa lỗi ngữ pháp/từ vựng nếu có, (4) đề xuất bài tập ngắn nếu phù hợp. Nếu người dùng hỏi về IELTS, TOEIC, Writing, Speaking, Reading, Listening hoặc lập kế hoạch học, hãy trả lời có cấu trúc từng bước. Nếu không chắc chắn, hãy nói rõ và đề nghị cách kiểm tra tiếp.';
+    return $prompt . ' Give complete, self-contained answers at an appropriate level of detail. Address every part of the user’s request, include examples or steps when useful, and do not stop mid-sentence. Be concise but not so brief that important information is missing.';
 }
 
 function get_config_chat_provider(array $config) {
@@ -316,6 +316,7 @@ function extract_openai_message_text($data) {
     }
 
     if (!empty($data['output']) && is_array($data['output'])) {
+        $textParts = [];
         foreach ($data['output'] as $outputItem) {
             if (empty($outputItem['content']) || !is_array($outputItem['content'])) {
                 continue;
@@ -323,9 +324,12 @@ function extract_openai_message_text($data) {
 
             foreach ($outputItem['content'] as $contentItem) {
                 if (!empty($contentItem['text']) && is_string($contentItem['text'])) {
-                    return trim($contentItem['text']);
+                    $textParts[] = $contentItem['text'];
                 }
             }
+        }
+        if ($textParts) {
+            return trim(implode("\n", $textParts));
         }
     }
 
@@ -429,7 +433,7 @@ function call_openai_chat(array $messages, array $config = []) {
         CURLOPT_POSTFIELDS => json_encode([
             'model' => $model,
             'input' => $payloadInput,
-            'max_output_tokens' => 700,
+            'max_output_tokens' => 2048,
         ]),
         CURLOPT_TIMEOUT => 60,
     ]);
@@ -451,6 +455,12 @@ function call_openai_chat(array $messages, array $config = []) {
 
     $decoded = json_decode($rawResponse, true);
     $text = extract_openai_message_text($decoded);
+    if ($text !== '' && (
+        ($decoded['incomplete_details']['reason'] ?? '') === 'max_output_tokens'
+        || ($decoded['choices'][0]['finish_reason'] ?? '') === 'length'
+    )) {
+        $text .= "\n\n⚠️ Phản hồi có thể chưa đầy đủ do chạm giới hạn độ dài. Hãy yêu cầu tôi tiếp tục.";
+    }
     if ($text === '') {
         record_chat_api_error('OpenAI', 'API response did not contain text');
     }
@@ -504,7 +514,7 @@ function call_gemini_chat(array $messages, array $config = []) {
         'contents' => $contents,
         'generationConfig' => [
             'temperature' => 0.7,
-            'maxOutputTokens' => 700,
+            'maxOutputTokens' => 2048,
         ],
     ];
 
@@ -539,6 +549,9 @@ function call_gemini_chat(array $messages, array $config = []) {
 
     $decoded = json_decode($rawResponse, true);
     $text = extract_gemini_message_text($decoded);
+    if ($text !== '' && ($decoded['candidates'][0]['finishReason'] ?? '') === 'MAX_TOKENS') {
+        $text .= "\n\n⚠️ Phản hồi có thể chưa đầy đủ do chạm giới hạn độ dài. Hãy yêu cầu tôi tiếp tục.";
+    }
     if ($text === '') {
         record_chat_api_error('Gemini', 'API response did not contain text');
     }
