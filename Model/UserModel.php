@@ -40,6 +40,19 @@ class UserModel {
         return $this->db->getDataWhere('users', "id = '$id'");
     }
 
+    // Lấy user theo ID kèm vai trò hiện tại
+    public function getUserWithRoleById($id) {
+        $id = (int)$id;
+        $sql = "SELECT u.*, r.id AS role_id, r.name AS role_name
+                FROM users u
+                LEFT JOIN user_roles ur ON ur.user_id = u.id
+                LEFT JOIN roles r ON r.id = ur.role_id
+                WHERE u.id = '$id'
+                LIMIT 1";
+        $this->db->execute($sql);
+        return $this->db->getData();
+    }
+
     // Lấy tất cả users
     public function getAllUsers() {
         return $this->db->getAllData('users');

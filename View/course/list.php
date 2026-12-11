@@ -1,7 +1,9 @@
-<?php include 'View/layout/header.php'; ?>
+<?php require_once 'View/layout/header-dashboard.php'; ?>
+<?php require_once 'View/layout/sidebar.php'; ?>
 
-<div class="container">
-    <section class="courses-section">
+<div class="dashboard-layout">
+    <div class="dashboard-container">
+        <section class="courses-section">
         <h1>Danh Sách Khóa Học</h1>
         <?php if (!empty($_SESSION['flash_message'])): ?>
             <div class="alert alert-<?php echo htmlspecialchars($_SESSION['flash_type'] ?? 'info'); ?>" style="padding:12px;background:#e6ffed;border:1px solid #b7f0c9;margin-bottom:12px;border-radius:4px;color:#0a6b2e;">
@@ -79,7 +81,8 @@
                 <p>Không có khóa học nào.</p>
             <?php endif; ?>
         </div>
-    </section>
+        </section>
+    </div>
 </div>
 
-<?php include 'View/layout/footer.php'; ?>
+<?php require_once 'View/layout/footer-dashboard.php'; ?>

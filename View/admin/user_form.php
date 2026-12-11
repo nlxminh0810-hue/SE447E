@@ -36,11 +36,11 @@
                 </div>
 
                 <div class="form-row">
-                    <label>Role</label>
+                    <label>Vai trò</label>
                     <select name="role_id">
-                        <option value="">Chọn roles</option>
+                        <option value="">Chọn vai trò</option>
                         <?php foreach ($roleList as $r): ?>
-                            <option value="<?php echo (int)$r['id']; ?>" <?php echo (isset($user) && ($user['roles'] == $r['name'])) ? 'selected' : ''; ?>><?php echo htmlspecialchars($r['name']); ?></option>
+                            <option value="<?php echo (int)$r['id']; ?>" <?php echo (isset($user) && (int)($user['role_id'] ?? 0) === (int)$r['id']) ? 'selected' : ''; ?>><?php echo htmlspecialchars($r['name']); ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>

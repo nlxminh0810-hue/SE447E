@@ -1,7 +1,10 @@
-<?php include 'View/layout/header.php'; ?>
+<?php require_once 'View/layout/header-dashboard.php'; ?>
+<?php require_once 'View/layout/sidebar.php'; ?>
 
-<div class="auth-page auth-page-login">
-    <div class="auth-card auth-card-login">
+<div class="dashboard-layout">
+    <main class="dashboard-container">
+        <div class="auth-page auth-page-login">
+            <div class="auth-card auth-card-login">
         <section class="auth-visual">
             <div class="auth-visual-copy">
                 <span class="auth-eyebrow">ENGLISHAI</span>
@@ -68,7 +71,9 @@
                 </p>
             </div>
         </section>
-    </div>
+            </div>
+        </div>
+    </main>
 </div>
 
 <script>
@@ -81,4 +86,4 @@ document.querySelectorAll('[data-password-toggle]').forEach(function(button) {
 });
 </script>
 
-<?php include 'View/layout/footer.php'; ?>
+<?php require_once 'View/layout/footer-dashboard.php'; ?>

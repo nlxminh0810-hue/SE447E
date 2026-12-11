@@ -52,6 +52,8 @@ switch($action) {
 
     // Quản lý user
     case 'users': {
+        $currentUserId = (int)($_SESSION['user']['id'] ?? 0);
+
         // Fetch users with roles info
         $sql = "SELECT u.id, u.email, u.full_name AS name, u.status, u.created_at AS joined_at, r.name AS roles
                 FROM users u
@@ -110,9 +112,15 @@ switch($action) {
     // Edit user (GET form / POST update)
     case 'edit_user': {
         $userId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        $currentUserId = (int)($_SESSION['user']['id'] ?? 0);
+        if ($userId && $userId === $currentUserId) {
+            header('Location: ?controller=admin&action=users&error=protected_account');
+            exit;
+        }
+
         $userModel = new UserModel($db);
         $roleList = $userModel->getAllRoles();
-        $user = $userId ? $userModel->getUserById($userId) : null;
+        $user = $userId ? $userModel->getUserWithRoleById($userId) : null;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && $userId) {
             $email = trim($_POST['email'] ?? '');
@@ -579,6 +587,11 @@ switch($action) {
         // expects GET params: id and op=lock|unlock
         $userId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
         $op = isset($_GET['op']) ? $_GET['op'] : '';
+        $currentUserId = (int)($_SESSION['user']['id'] ?? 0);
+        if ($userId && $userId === $currentUserId && in_array($op, ['lock', 'unlock'], true)) {
+            header('Location: ?controller=admin&action=users&error=protected_account');
+            exit;
+        }
         if ($userId && in_array($op, ['lock','unlock'])) {
             $status = ($op === 'lock') ? 0 : 1;
             $db->update('users', ['status' => $status], "id = '$userId'");
@@ -591,7 +604,13 @@ switch($action) {
     // Delete a user
     case 'delete_user': {
         $userId = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+        $currentUserId = (int)($_SESSION['user']['id'] ?? 0);
         if ($userId) {
+            $targetUser = $userModel->getUserWithRoleById($userId);
+            if ($userId === $currentUserId || ($targetUser['role_name'] ?? null) === 'admin') {
+                header('Location: ?controller=admin&action=users&error=protected_account');
+                exit;
+            }
             $userModel->deleteUser($userId);
         }
         header('Location: ?controller=admin&action=users');
