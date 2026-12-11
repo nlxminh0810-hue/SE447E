@@ -39,9 +39,9 @@ function build_db_quiz_payload($db, $testId) {
         'id' => (int)$test['id'],
         'lesson_id' => (int)($test['lesson_id'] ?? 0),
         'title' => $test['title'],
-        'description' => 'Bài kiểm tra thực tế từ dữ liệu trong database',
+        'description' => 'Quiz created from database content',
         'duration_minutes' => (int)($test['duration_minutes'] ?? 15),
-        'duration' => ((int)($test['duration_minutes'] ?? 15)) . ' phút',
+        'duration' => ((int)($test['duration_minutes'] ?? 15)) . ' minutes',
         'totalQuestions' => count($questions),
         'passingScore' => 70,
     ];
@@ -54,7 +54,7 @@ function build_db_test_list($db) {
     $tests = $testModel->getAllTests();
     foreach ($tests as &$test) {
         $test['totalQuestions'] = count($testModel->getQuestionsByTest($test['id']));
-        $test['duration'] = ((int)($test['duration_minutes'] ?? 0)) . ' phút';
+        $test['duration'] = ((int)($test['duration_minutes'] ?? 0)) . ' minutes';
         $test['passingScore'] = 70;
     }
     return $tests;
@@ -65,8 +65,8 @@ $quizzes = [
         'id' => 'lesson-1',
         'lesson_id' => 1,
         'title' => 'Welcome & Course Overview - Quiz',
-        'description' => 'Kiểm tra kiến thức về lộ trình học tập và cách dùng nền tảng',
-        'duration' => '15 phút',
+        'description' => 'Test your knowledge of the learning path and how to use the platform',
+        'duration' => '15 minutes',
         'totalQuestions' => 20,
         'passingScore' => 70,
     ],
@@ -74,8 +74,8 @@ $quizzes = [
         'id' => 'lesson-2',
         'lesson_id' => 2,
         'title' => 'Vocabulary Starter Pack - Quiz',
-        'description' => 'Kiểm tra kiến thức từ vựng cơ bản',
-        'duration' => '10 phút',
+        'description' => 'Test your knowledge of basic vocabulary',
+        'duration' => '10 minutes',
         'totalQuestions' => 15,
         'passingScore' => 70,
     ],
@@ -85,51 +85,51 @@ $questions = [
     'lesson-1' => [
         1 => [
             'id' => 1,
-            'question' => 'ENGLISHAI là nền tảng học tiếng Anh như thế nào?',
+            'question' => 'What kind of English learning platform is ENGLISHAI?',
             'options' => [
-                'A' => 'Nền tảng truyền thống chỉ có sách giáo khoa',
-                'B' => 'Nền tảng hiện đại sử dụng AI để hỗ trợ học tập',
-                'C' => 'Chỉ là một ứng dụng dịch thuật',
-                'D' => 'Một game học tiếng Anh đơn giản'
+                'A' => 'A traditional platform with textbooks only',
+                'B' => 'A modern platform that uses AI to support learning',
+                'C' => 'Only a translation application',
+                'D' => 'A simple English learning game'
             ],
             'correctAnswer' => 'B',
         ],
         2 => [
             'id' => 2,
-            'question' => 'Mục tiêu chính của khóa học TOEIC Intensive là gì?',
+            'question' => 'What is the main goal of the TOEIC Intensive course?',
             'options' => [
-                'A' => 'Học lịch sử tiếng Anh',
-                'B' => 'Tăng nhanh điểm TOEIC trong thời gian ngắn',
-                'C' => 'Học viết thơ tiếng Anh',
-                'D' => 'Hiểu các dòng phim Hollywood'
+                'A' => 'Study the history of the English language',
+                'B' => 'Improve the TOEIC score quickly',
+                'C' => 'Learn to write English poetry',
+                'D' => 'Understand Hollywood movie lines'
             ],
             'correctAnswer' => 'B',
         ],
         3 => [
             'id' => 3,
-            'question' => 'Làm thế nào để theo dõi tiến độ học tập trên ENGLISHAI?',
+            'question' => 'How can you track your learning progress on ENGLISHAI?',
             'options' => [
-                'A' => 'Không có cách nào để theo dõi',
-                'B' => 'Chỉ có thể hỏi giáo viên',
-                'C' => 'Thông qua phần "Progress" trên dashboard',
-                'D' => 'Phải liên hệ với bộ phận chăm sóc khách hàng'
+                'A' => 'There is no tracking option',
+                'B' => 'Ask a teacher',
+                'C' => 'Use the Progress section on the dashboard',
+                'D' => 'Contact customer support'
             ],
             'correctAnswer' => 'C',
         ],
         4 => [
             'id' => 4,
-            'question' => 'Khoảng thời gian bao lâu để hoàn thành khóa TOEIC Intensive?',
+            'question' => 'How long does the TOEIC Intensive course take?',
             'options' => [
-                'A' => '2 tuần',
-                'B' => '5 tuần',
-                'C' => '8 tuần',
-                'D' => '12 tuần'
+                'A' => '2 weeks',
+                'B' => '5 weeks',
+                'C' => '8 weeks',
+                'D' => '12 weeks'
             ],
             'correctAnswer' => 'C',
         ],
         5 => [
             'id' => 5,
-            'question' => 'Bài học đầu tiên của khóa học gọi là gì?',
+            'question' => 'What is the name of the first lesson?',
             'options' => [
                 'A' => 'Vocabulary Starter Pack',
                 'B' => 'Listening Drill',
@@ -140,51 +140,51 @@ $questions = [
         ],
         6 => [
             'id' => 6,
-            'question' => 'Loại nào là một kỹ năng riêng có thể học trên ENGLISHAI?',
+            'question' => 'Which standalone skill can you study on ENGLISHAI?',
             'options' => [
-                'A' => 'Toán học',
+                'A' => 'Mathematics',
                 'B' => 'Reading Skills',
-                'C' => 'Vẽ tranh',
-                'D' => 'Nấu ăn'
+                'C' => 'Painting',
+                'D' => 'Cooking'
             ],
             'correctAnswer' => 'B',
         ],
         7 => [
             'id' => 7,
-            'question' => 'Đâu là một trong những lợi ích của ENGLISHAI?',
+            'question' => 'Which is a benefit of ENGLISHAI?',
             'options' => [
-                'A' => 'Chỉ dạy lịch sử',
-                'B' => 'Có bộ đề luyện thi thực chiến',
-                'C' => 'Không có hỗ trợ nào',
-                'D' => 'Chỉ dành cho người cao cấp'
+                'A' => 'It teaches only history',
+                'B' => 'It provides practical exam preparation sets',
+                'C' => 'It offers no support',
+                'D' => 'It is for advanced learners only'
             ],
             'correctAnswer' => 'B',
         ],
         8 => [
             'id' => 8,
-            'question' => 'ChatBot AI trên ENGLISHAI có thể giúp gì?',
+            'question' => 'How can the ENGLISHAI AI Chatbot help?',
             'options' => [
-                'A' => 'Không thể giúp gì cả',
-                'B' => 'Chỉ để giải trí',
-                'C' => 'Trả lời câu hỏi và hỗ trợ học tập',
-                'D' => 'Chỉ để chặn người dùng'
+                'A' => 'It cannot help',
+                'B' => 'It is for entertainment only',
+                'C' => 'It answers questions and provides learning support',
+                'D' => 'It only blocks users'
             ],
             'correctAnswer' => 'C',
         ],
         9 => [
             'id' => 9,
-            'question' => 'Để bắt đầu học một khóa học trên ENGLISHAI, bạn cần?',
+            'question' => 'What do you need to start a course on ENGLISHAI?',
             'options' => [
-                'A' => 'Thanh toán ngay lập tức',
-                'B' => 'Đăng nhập vào tài khoản của bạn',
-                'C' => 'Không cần làm gì',
-                'D' => 'Gửi email cho quản trị viên'
+                'A' => 'Pay immediately',
+                'B' => 'Log in to your account',
+                'C' => 'Do nothing',
+                'D' => 'Email the administrator'
             ],
             'correctAnswer' => 'B',
         ],
         10 => [
             'id' => 10,
-            'question' => 'Trình độ nào của IELTS Mastery?',
+            'question' => 'What level is the IELTS Mastery course?',
             'options' => [
                 'A' => 'A1 Beginner',
                 'B' => 'Upper-Intermediate',
@@ -195,18 +195,18 @@ $questions = [
         ],
         11 => [
             'id' => 11,
-            'question' => 'Tính năng nào của ENGLISHAI giúp bạn ghi chú bài học?',
+            'question' => 'Which ENGLISHAI feature helps you take lesson notes?',
             'options' => [
-                'A' => 'Không có tính năng ghi chú',
-                'B' => 'Có phần "Ghi chú nhanh" trong mỗi bài học',
-                'C' => 'Phải dùng Word để ghi chú',
-                'D' => 'Không thể ghi chú được'
+                'A' => 'There is no note-taking feature',
+                'B' => 'A Quick Notes section in each lesson',
+                'C' => 'Using Microsoft Word',
+                'D' => 'It is not possible to take notes'
             ],
             'correctAnswer' => 'B',
         ],
         12 => [
             'id' => 12,
-            'question' => 'Giá tiền của khóa Reading Skills là bao nhiêu?',
+            'question' => 'How much does the Reading Skills course cost?',
             'options' => [
                 'A' => '99,000₫',
                 'B' => '199,000₫',
@@ -217,89 +217,89 @@ $questions = [
         ],
         13 => [
             'id' => 13,
-            'question' => 'Phần "Results and Answers" dùng để làm gì?',
+            'question' => 'What is the purpose of the Results and Answers section?',
             'options' => [
-                'A' => 'Xem phim tiếng Anh',
-                'B' => 'Xem kết quả bài kiểm tra và đáp án',
-                'C' => 'Tải tài liệu từ internet',
-                'D' => 'Chat với bạn bè'
+                'A' => 'Watch English movies',
+                'B' => 'View quiz results and answers',
+                'C' => 'Download documents from the internet',
+                'D' => 'Chat with friends'
             ],
             'correctAnswer' => 'B',
         ],
         14 => [
             'id' => 14,
-            'question' => 'Có bao nhiêu khóa học chính trên ENGLISHAI?',
+            'question' => 'How many main courses are available on ENGLISHAI?',
             'options' => [
-                'A' => '4 khóa',
-                'B' => '6 khóa',
-                'C' => '8 khóa',
-                'D' => '10 khóa'
+                'A' => '4 courses',
+                'B' => '6 courses',
+                'C' => '8 courses',
+                'D' => '10 courses'
             ],
             'correctAnswer' => 'C',
         ],
         15 => [
             'id' => 15,
-            'question' => 'Speaking Challenge thuộc về bài học số mấy?',
+            'question' => 'Which lesson number is Speaking Challenge?',
             'options' => [
-                'A' => 'Bài học 1',
-                'B' => 'Bài học 2',
-                'C' => 'Bài học 3',
-                'D' => 'Bài học 4'
+                'A' => 'Lesson 1',
+                'B' => 'Lesson 2',
+                'C' => 'Lesson 3',
+                'D' => 'Lesson 4'
             ],
             'correctAnswer' => 'D',
         ],
         16 => [
             'id' => 16,
-            'question' => 'Ai nên sử dụng khóa B1 Communicative?',
+            'question' => 'Who should take the B1 Communicative course?',
             'options' => [
-                'A' => 'Người mới bắt đầu chỉ biết 5 từ',
-                'B' => 'Người muốn đạt nền tảng B1 vững chắc',
-                'C' => 'Chỉ cho người đã là Native Speaker',
-                'D' => 'Không ai nên dùng'
+                'A' => 'A complete beginner who knows only five words',
+                'B' => 'Learners who want a strong B1 foundation',
+                'C' => 'Native speakers only',
+                'D' => 'Nobody should take it'
             ],
             'correctAnswer' => 'B',
         ],
         17 => [
             'id' => 17,
-            'question' => 'Thời lượng của khóa IELTS Mastery là bao lâu?',
+            'question' => 'How long is the IELTS Mastery course?',
             'options' => [
-                'A' => '6 tuần',
-                'B' => '8 tuần',
-                'C' => '10 tuần',
-                'D' => '12 tuần'
+                'A' => '6 weeks',
+                'B' => '8 weeks',
+                'C' => '10 weeks',
+                'D' => '12 weeks'
             ],
             'correctAnswer' => 'C',
         ],
         18 => [
             'id' => 18,
-            'question' => 'Phương pháp thanh toán nào được ENGLISHAI chấp nhận?',
+            'question' => 'Which payment methods does ENGLISHAI accept?',
             'options' => [
-                'A' => 'Chỉ tiền mặt',
-                'B' => 'Chuyển khoản, Momo, Ngân hàng',
-                'C' => 'Chỉ Bitcoin',
-                'D' => 'Không chấp nhận thanh toán nào'
+                'A' => 'Cash only',
+                'B' => 'Bank transfer, MoMo, and bank payment',
+                'C' => 'Bitcoin only',
+                'D' => 'No payment methods'
             ],
             'correctAnswer' => 'B',
         ],
         19 => [
             'id' => 19,
-            'question' => 'Để xem chi tiết một khóa học, bạn phải?',
+            'question' => 'How do you view the details of a course?',
             'options' => [
-                'A' => 'Nhấp vào nút "Xem chi tiết"',
-                'B' => 'Gửi email yêu cầu',
-                'C' => 'Gọi điện thoại',
-                'D' => 'Không thể xem được'
+                'A' => 'Click the View Details button',
+                'B' => 'Send an email request',
+                'C' => 'Make a phone call',
+                'D' => 'It is not possible to view details'
             ],
             'correctAnswer' => 'A',
         ],
         20 => [
             'id' => 20,
-            'question' => 'Mục tiêu chính của ENGLISHAI là gì?',
+            'question' => 'What is the main goal of ENGLISHAI?',
             'options' => [
-                'A' => 'Kiếm tiền từ học viên',
-                'B' => 'Giúp học viên học tiếng Anh hiệu quả với sự hỗ trợ của AI',
-                'C' => 'Bán sách',
-                'D' => 'Quảng cáo các sản phẩm'
+                'A' => 'Earn money from learners',
+                'B' => 'Help learners study English effectively with AI support',
+                'C' => 'Sell books',
+                'D' => 'Advertise products'
             ],
             'correctAnswer' => 'B',
         ],
@@ -307,18 +307,18 @@ $questions = [
     'lesson-2' => [
         1 => [
             'id' => 1,
-            'question' => '"Breakfast" có nghĩa là gì?',
+            'question' => 'What does "breakfast" mean?',
             'options' => [
-                'A' => 'Bữa tối',
-                'B' => 'Bữa sáng',
-                'C' => 'Bữa trưa',
+                'A' => 'Dinner',
+                'B' => 'Breakfast',
+                'C' => 'Lunch',
                 'D' => 'Snack'
             ],
             'correctAnswer' => 'B',
         ],
         2 => [
             'id' => 2,
-            'question' => 'Chọn từ đồng nghĩa với "happy":',
+            'question' => 'Choose a synonym for "happy":',
             'options' => [
                 'A' => 'Sad',
                 'B' => 'Joyful',
@@ -329,51 +329,51 @@ $questions = [
         ],
         3 => [
             'id' => 3,
-            'question' => '"Beautiful" là tính từ chỉ?',
+            'question' => 'What does the adjective "beautiful" describe?',
             'options' => [
-                'A' => 'Màu sắc',
-                'B' => 'Kích thước',
-                'C' => 'Vẻ đẹp',
-                'D' => 'Cảm giục'
+                'A' => 'A color',
+                'B' => 'A size',
+                'C' => 'Beauty or attractiveness',
+                'D' => 'A feeling'
             ],
             'correctAnswer' => 'C',
         ],
         4 => [
             'id' => 4,
-            'question' => 'Động từ "to study" có nghĩa là?',
+            'question' => 'What does the verb "to study" mean?',
             'options' => [
-                'A' => 'Chạy',
-                'B' => 'Học',
-                'C' => 'Ăn',
-                'D' => 'Nói'
+                'A' => 'Run',
+                'B' => 'Study',
+                'C' => 'Eat',
+                'D' => 'Speak'
             ],
             'correctAnswer' => 'B',
         ],
         5 => [
             'id' => 5,
-            'question' => 'Weather (thời tiết) là danh từ hay tính từ?',
+            'question' => 'Is "weather" a noun or an adjective?',
             'options' => [
-                'A' => 'Tính từ',
-                'B' => 'Danh từ',
-                'C' => 'Động từ',
-                'D' => 'Trạng từ'
+                'A' => 'Adjective',
+                'B' => 'Noun',
+                'C' => 'Verb',
+                'D' => 'Adverb'
             ],
             'correctAnswer' => 'B',
         ],
         6 => [
             'id' => 6,
-            'question' => '"Computer" dịch sang tiếng Việt là?',
+            'question' => 'What is the meaning of "computer"?',
             'options' => [
-                'A' => 'Điện thoại',
-                'B' => 'Máy tính',
-                'C' => 'Máy ảnh',
-                'D' => 'Máy bay'
+                'A' => 'Telephone',
+                'B' => 'Computer',
+                'C' => 'Camera',
+                'D' => 'Airplane'
             ],
             'correctAnswer' => 'B',
         ],
         7 => [
             'id' => 7,
-            'question' => 'Số nhiều của "child" là?',
+            'question' => 'What is the plural form of "child"?',
             'options' => [
                 'A' => 'Childs',
                 'B' => 'Childes',
@@ -384,29 +384,29 @@ $questions = [
         ],
         8 => [
             'id' => 8,
-            'question' => '"Dangerous" có nghĩa là?',
+            'question' => 'What does "dangerous" mean?',
             'options' => [
-                'A' => 'An toàn',
-                'B' => 'Nguy hiểm',
-                'C' => 'Vui vẻ',
-                'D' => 'Tuyệt vời'
+                'A' => 'Safe',
+                'B' => 'Dangerous',
+                'C' => 'Happy',
+                'D' => 'Wonderful'
             ],
             'correctAnswer' => 'B',
         ],
         9 => [
             'id' => 9,
-            'question' => 'Danh từ "elephant" (voi) là?',
+            'question' => 'Which description is correct for an elephant?',
             'options' => [
-                'A' => 'Động vật nhỏ',
-                'B' => 'Loài chim',
-                'C' => 'Động vật lớn',
-                'D' => 'Loài cá'
+                'A' => 'A small animal',
+                'B' => 'A type of bird',
+                'C' => 'A large animal',
+                'D' => 'A type of fish'
             ],
             'correctAnswer' => 'C',
         ],
         10 => [
             'id' => 10,
-            'question' => '"Difficult" là từ đối nghĩa của?',
+            'question' => 'Which word is the antonym of "difficult"?',
             'options' => [
                 'A' => 'Hard',
                 'B' => 'Easy',
@@ -417,56 +417,56 @@ $questions = [
         ],
         11 => [
             'id' => 11,
-            'question' => '"Blue" là tên của?',
+            'question' => 'What does "blue" name?',
             'options' => [
-                'A' => 'Một loại hoa',
-                'B' => 'Một loại động vật',
-                'C' => 'Một màu sắc',
-                'D' => 'Một loại đồ uống'
+                'A' => 'A flower',
+                'B' => 'An animal',
+                'C' => 'A color',
+                'D' => 'A drink'
             ],
             'correctAnswer' => 'C',
         ],
         12 => [
             'id' => 12,
-            'question' => '"Strong" có nghĩa là?',
+            'question' => 'What does "strong" mean?',
             'options' => [
-                'A' => 'Yếu',
-                'B' => 'Khỏe',
-                'C' => 'Béo',
-                'D' => 'Gầy'
+                'A' => 'Weak',
+                'B' => 'Strong',
+                'C' => 'Fat',
+                'D' => 'Thin'
             ],
             'correctAnswer' => 'B',
         ],
         13 => [
             'id' => 13,
-            'question' => 'Động từ "to cook" có nghĩa là?',
+            'question' => 'What does the verb "to cook" mean?',
             'options' => [
-                'A' => 'Ăn cơm',
-                'B' => 'Nấu ăn',
-                'C' => 'Rửa chén',
-                'D' => 'Mua hàng'
+                'A' => 'Eat a meal',
+                'B' => 'Cook',
+                'C' => 'Wash dishes',
+                'D' => 'Go shopping'
             ],
             'correctAnswer' => 'B',
         ],
         14 => [
             'id' => 14,
-            'question' => '"Book" là danh từ chỉ?',
+            'question' => 'What does "book" refer to?',
             'options' => [
-                'A' => 'Một cuốn sách',
-                'B' => 'Một bút chì',
-                'C' => 'Một cái bàn',
-                'D' => 'Một cái ghế'
+                'A' => 'A book',
+                'B' => 'A pencil',
+                'C' => 'A table',
+                'D' => 'A chair'
             ],
             'correctAnswer' => 'A',
         ],
         15 => [
             'id' => 15,
-            'question' => '"Cold" là tính từ chỉ?',
+            'question' => 'What does the adjective "cold" describe?',
             'options' => [
-                'A' => 'Nóng',
-                'B' => 'Mát',
-                'C' => 'Lạnh',
-                'D' => 'Ấm'
+                'A' => 'Hot',
+                'B' => 'Cool',
+                'C' => 'Cold',
+                'D' => 'Warm'
             ],
             'correctAnswer' => 'C',
         ],
@@ -624,7 +624,7 @@ switch($action) {
             'score' => $score,
             'passingScore' => $quiz['passingScore'],
             'duration' => '',
-            'completedAt' => date('d/m/Y H:i'),
+            'completedAt' => date('Y-m-d H:i'),
             'details' => $answers,
         ];
 

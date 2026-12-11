@@ -28,7 +28,7 @@
             <div class="settings-card-heading">
                 <div><h2>Thông tin cá nhân</h2><p>Cập nhật thông tin dùng trong tài khoản của bạn.</p></div>
             </div>
-            <form action="?controller=setting&action=update" method="POST" class="settings-form">
+            <form action="?controller=profile&action=update" method="POST" class="settings-form">
                 <div class="settings-fields">
                     <label class="settings-field">
                         <span>Họ và tên <b>*</b></span>
@@ -63,7 +63,7 @@
             <div class="settings-card-heading">
                 <div><h2>Đổi mật khẩu</h2><p>Nhập mật khẩu hiện tại để xác nhận thay đổi bảo mật.</p></div>
             </div>
-            <form action="?controller=setting&action=password" method="POST" class="settings-form">
+            <form action="?controller=profile&action=password" method="POST" class="settings-form">
                 <div class="settings-fields">
                     <label class="settings-field settings-field-wide">
                         <span>Mật khẩu hiện tại <b>*</b></span>

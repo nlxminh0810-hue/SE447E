@@ -33,8 +33,8 @@
                 <strong><?php echo (int) $learningOverview['avgScore']; ?>%</strong>
             </article>
             <article class="progress-overview-card">
-                <span>Study streak</span>
-                <strong><?php echo (int) $learningOverview['studyStreak']; ?> ngày</strong>
+                <span>Learning streak</span>
+                <strong><?php echo (int) $learningOverview['studyStreak']; ?> days</strong>
             </article>
             <article class="progress-overview-card">
                 <span>Giờ học</span>

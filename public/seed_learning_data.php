@@ -262,10 +262,12 @@ $courses = [
             'title' => 'TOEIC Intensive - Final Check',
             'duration_minutes' => 15,
             'questions' => [
-                ['content' => 'Mục tiêu chính của khóa TOEIC Intensive là gì?', 'answers' => ['Tăng nhanh điểm TOEIC', 'Học phát âm nâng cao', 'Học viết luận dài', 'Chỉ học từ vựng'], 'correct' => 0],
-                ['content' => 'Khi làm Part 5, chiến lược tốt nhất là gì?', 'answers' => ['Đọc kỹ ngữ pháp và dấu hiệu câu', 'Chọn đáp án dài nhất', 'Bỏ qua câu dễ', 'Nghe audio lại nhiều lần'], 'correct' => 0],
-                ['content' => 'Listening tốt hơn khi bạn tập trung vào điều gì?', 'answers' => ['Keyword và ý chính', 'Số lượng từ trong câu', 'Màu sắc của đề thi', 'Chữ cái đầu của đáp án'], 'correct' => 0],
-                ['content' => 'Bài mô phỏng cuối khóa giúp học viên làm gì?', 'answers' => ['Quen nhịp làm bài thật', 'Xóa hết kiến thức cũ', 'Không cần ôn tập', 'Chỉ để giải trí'], 'correct' => 0],
+                ['content' => 'What is the main goal of the TOEIC Intensive course?', 'answers' => ['Improve your TOEIC score quickly', 'Study advanced pronunciation', 'Write long essays', 'Learn vocabulary only'], 'correct' => 0],
+                ['content' => 'What is the best strategy for TOEIC Part 5?', 'answers' => ['Analyze grammar clues in the sentence', 'Choose the longest answer', 'Skip easy questions', 'Listen to the recording repeatedly'], 'correct' => 0],
+                ['content' => 'What should you focus on to improve listening skills?', 'answers' => ['Keywords and the main idea', 'The number of words in a sentence', 'The color of the test', 'The first letter of each answer'], 'correct' => 0],
+                ['content' => 'How does a final mock test help students?', 'answers' => ['Practice the pace of a real test', 'Erase previous knowledge', 'Replace all review', 'Provide entertainment only'], 'correct' => 0],
+                ['content' => 'How should you manage time during a TOEIC mock test?', 'answers' => ['Follow a clear time plan', 'Spend all time on one question', 'Skip every difficult section', 'Read the answers first'], 'correct' => 0],
+                ['content' => 'Which skill is tested in TOEIC Listening?', 'answers' => ['Understanding spoken English', 'Writing a formal essay', 'Drawing charts', 'Programming'], 'correct' => 0],
             ],
         ],
     ],
@@ -285,10 +287,12 @@ $courses = [
             'title' => 'IELTS Mastery - Final Check',
             'duration_minutes' => 20,
             'questions' => [
-                ['content' => 'IELTS Mastery phù hợp nhất cho trình độ nào?', 'answers' => ['Beginner', 'Upper-Intermediate', 'Native only', 'A1'], 'correct' => 1],
-                ['content' => 'Kỹ thuật nào quan trọng trong Reading IELTS?', 'answers' => ['Skimming và scanning', 'Chỉ dịch từng từ', 'Học thuộc đáp án', 'Bỏ qua câu hỏi'], 'correct' => 0],
-                ['content' => 'Writing Task 1 cần làm rõ điều gì?', 'answers' => ['Overview và so sánh số liệu', 'Chỉ nêu cảm xúc cá nhân', 'Kể chuyện dài', 'Không cần cấu trúc'], 'correct' => 0],
-                ['content' => 'Mục tiêu của speaking mock interview là gì?', 'answers' => ['Tăng sự tự tin và phát triển ý', 'Chỉ học từ vựng', 'Nghe không cần hiểu', 'Không cần luyện tập'], 'correct' => 0],
+                ['content' => 'Which level is IELTS Mastery most suitable for?', 'answers' => ['Beginner', 'Upper-Intermediate', 'Native speaker', 'A1'], 'correct' => 1],
+                ['content' => 'Which techniques are important in IELTS Reading?', 'answers' => ['Skimming and scanning', 'Translating every word', 'Memorizing answers', 'Ignoring the questions'], 'correct' => 0],
+                ['content' => 'What should be clear in IELTS Writing Task 1?', 'answers' => ['The overview and key comparisons', 'Personal feelings only', 'A long fictional story', 'No structure'], 'correct' => 0],
+                ['content' => 'What is the goal of a speaking mock interview?', 'answers' => ['Build confidence and develop ideas', 'Learn vocabulary only', 'Listen without understanding', 'Avoid practice'], 'correct' => 0],
+                ['content' => 'How many skills are assessed in IELTS?', 'answers' => ['Four', 'One', 'Two', 'Ten'], 'correct' => 0],
+                ['content' => 'Which strategy helps with an IELTS Listening test?', 'answers' => ['Predict the answer while reading the question', 'Ignore every instruction', 'Write the longest answer', 'Translate each word'], 'correct' => 0],
             ],
         ],
     ],
@@ -308,10 +312,12 @@ $courses = [
             'title' => 'B1 Communicative - Final Check',
             'duration_minutes' => 15,
             'questions' => [
-                ['content' => 'Khóa B1 Communicative giúp người học đạt gì?', 'answers' => ['Nền tảng B1 vững chắc', 'Band 9 IELTS', 'Chỉ học phát âm', 'Chỉ học ngữ âm'], 'correct' => 0],
-                ['content' => 'Một chủ đề quan trọng trong B1 là gì?', 'answers' => ['Chào hỏi và giao tiếp hằng ngày', 'Viết luận học thuật', 'Phân tích dữ liệu', 'Dịch văn bản pháp luật'], 'correct' => 0],
-                ['content' => 'Để học từ vựng hiệu quả, nên làm gì?', 'answers' => ['Học theo ngữ cảnh', 'Chỉ chép từ', 'Bỏ qua ví dụ', 'Học ngẫu nhiên'], 'correct' => 0],
-                ['content' => 'Mục đích của bài review là gì?', 'answers' => ['Tổng ôn và kiểm tra nhanh', 'Làm cho dài thời gian', 'Không cần học', 'Chỉ để xem video'], 'correct' => 0],
+                ['content' => 'What does the B1 Communicative course help learners achieve?', 'answers' => ['A strong B1 foundation', 'IELTS Band 9', 'Pronunciation only', 'Phonetics only'], 'correct' => 0],
+                ['content' => 'Which topic is important at B1 level?', 'answers' => ['Greetings and everyday communication', 'Academic essay writing', 'Data analysis', 'Translating legal documents'], 'correct' => 0],
+                ['content' => 'What is an effective way to learn vocabulary?', 'answers' => ['Learn words in context', 'Copy words only', 'Ignore examples', 'Study random words'], 'correct' => 0],
+                ['content' => 'What is the purpose of a review lesson?', 'answers' => ['Summarize and quickly check progress', 'Make the course longer', 'Avoid learning', 'Watch videos only'], 'correct' => 0],
+                ['content' => 'Which verb completes the sentence: “She ___ to work every day”?', 'answers' => ['goes', 'go', 'going', 'gone'], 'correct' => 0],
+                ['content' => 'Which word is the opposite of “easy”?', 'answers' => ['Difficult', 'Simple', 'Short', 'Quick'], 'correct' => 0],
             ],
         ],
     ],
@@ -331,10 +337,12 @@ $courses = [
             'title' => 'B2 Fluency - Final Check',
             'duration_minutes' => 15,
             'questions' => [
-                ['content' => 'B2 Fluency tập trung vào điều gì?', 'answers' => ['Phản xạ và độ trôi chảy', 'Chỉ ngữ pháp A1', 'Chỉ dịch từ', 'Chỉ nghe chép chính tả'], 'correct' => 0],
-                ['content' => 'Idioms và phrasal verbs giúp gì?', 'answers' => ['Nói tự nhiên hơn', 'Mất ý nghĩa', 'Giảm vốn từ', 'Không hữu ích'], 'correct' => 0],
-                ['content' => 'Khi luyện speaking B2, nên ưu tiên gì?', 'answers' => ['Nói liền mạch và dùng từ nối', 'Ngắt câu liên tục', 'Chỉ học thuộc lòng', 'Không cần phát âm'], 'correct' => 0],
-                ['content' => 'Bài review cuối khóa giúp người học làm gì?', 'answers' => ['Xác định phần còn yếu', 'Xóa hết kiến thức', 'Thiếu tự tin hơn', 'Bỏ qua ôn tập'], 'correct' => 0],
+                ['content' => 'What does B2 Fluency focus on?', 'answers' => ['Response speed and fluency', 'A1 grammar only', 'Translation only', 'Dictation only'], 'correct' => 0],
+                ['content' => 'How do idioms and phrasal verbs help learners?', 'answers' => ['They make speech sound more natural', 'They remove meaning', 'They reduce vocabulary', 'They are not useful'], 'correct' => 0],
+                ['content' => 'What should you prioritize in B2 speaking practice?', 'answers' => ['Continuous speech and linking words', 'Stopping after every word', 'Memorizing scripts', 'Ignoring pronunciation'], 'correct' => 0],
+                ['content' => 'How does a final review help learners?', 'answers' => ['Identify areas that need more practice', 'Erase all knowledge', 'Reduce confidence', 'Skip review'], 'correct' => 0],
+                ['content' => 'Which phrase can make your ideas more coherent?', 'answers' => ['However, on the other hand', 'One, two, three', 'No answer', 'The end'], 'correct' => 0],
+                ['content' => 'Which is a useful way to expand vocabulary?', 'answers' => ['Study collocations and examples', 'Learn words without context', 'Use only short definitions', 'Avoid practice'], 'correct' => 0],
             ],
         ],
     ],
@@ -354,10 +362,12 @@ $courses = [
             'title' => 'Reading Skills - Final Check',
             'duration_minutes' => 12,
             'questions' => [
-                ['content' => 'Skimming dùng để làm gì?', 'answers' => ['Tìm ý chính nhanh', 'Dịch từng từ', 'Học thuộc bài', 'Nghe audio'], 'correct' => 0],
-                ['content' => 'Scanning dùng để làm gì?', 'answers' => ['Tìm thông tin cụ thể', 'Tìm cảm xúc của tác giả', 'Đọc chậm từng chữ', 'Viết lại bài'], 'correct' => 0],
-                ['content' => 'True/False/Not Given yêu cầu điều gì?', 'answers' => ['Chỉ dựa vào thông tin trong bài', 'Suy đoán thêm', 'Tự thêm ý kiến', 'Bỏ qua đoạn khó'], 'correct' => 0],
-                ['content' => 'Luyện đọc theo thời gian giúp gì?', 'answers' => ['Tăng tốc độ và kiểm soát thời gian', 'Làm bài lâu hơn', 'Giảm tập trung', 'Không cần ôn'], 'correct' => 0],
+                ['content' => 'What is the purpose of skimming?', 'answers' => ['Find the main idea quickly', 'Translate every word', 'Memorize the passage', 'Listen to audio'], 'correct' => 0],
+                ['content' => 'What is the purpose of scanning?', 'answers' => ['Find specific information', 'Find the author’s feelings', 'Read every word slowly', 'Rewrite the passage'], 'correct' => 0],
+                ['content' => 'What does a True/False/Not Given question require?', 'answers' => ['Use information from the passage only', 'Make extra guesses', 'Add personal opinions', 'Skip difficult paragraphs'], 'correct' => 0],
+                ['content' => 'How does timed reading practice help?', 'answers' => ['Improve speed and time management', 'Make reading slower', 'Reduce concentration', 'Replace review'], 'correct' => 0],
+                ['content' => 'What should you read first before scanning for details?', 'answers' => ['The question and keywords', 'The final page only', 'The copyright page', 'An unrelated article'], 'correct' => 0],
+                ['content' => 'Why should you avoid rereading the whole passage repeatedly?', 'answers' => ['It wastes reading time', 'It improves every answer', 'It is required for every question', 'It prevents mistakes'], 'correct' => 0],
             ],
         ],
     ],
@@ -377,10 +387,12 @@ $courses = [
             'title' => 'Listening Skills - Final Check',
             'duration_minutes' => 12,
             'questions' => [
-                ['content' => 'Listening Skills giúp cải thiện điều gì?', 'answers' => ['Bắt keyword và ý chính', 'Chỉ đọc hiểu', 'Chỉ viết bài', 'Chỉ ngữ pháp'], 'correct' => 0],
-                ['content' => 'Khi nghe số liệu, bạn nên làm gì?', 'answers' => ['Ghi chú nhanh', 'Bỏ qua', 'Đọc lại đề thi', 'Chỉ đoán'], 'correct' => 0],
-                ['content' => 'Trong hội thoại ngắn, nên xác định điều gì?', 'answers' => ['Vai trò và mục đích người nói', 'Màu áo người nói', 'Cấu trúc câu trong đầu', 'Không cần nghe'], 'correct' => 0],
-                ['content' => 'Luyện nghe lại phần sai giúp gì?', 'answers' => ['Cải thiện phản xạ và độ chính xác', 'Giảm điểm', 'Mất động lực', 'Không hữu ích'], 'correct' => 0],
+                ['content' => 'What does Listening Skills practice improve?', 'answers' => ['Recognizing keywords and the main idea', 'Reading comprehension only', 'Writing only', 'Grammar only'], 'correct' => 0],
+                ['content' => 'What should you do when you hear numbers?', 'answers' => ['Take quick notes', 'Ignore them', 'Read the test again', 'Make a random guess'], 'correct' => 0],
+                ['content' => 'What should you identify in a short conversation?', 'answers' => ['The speakers’ roles and purpose', 'The speakers’ clothing', 'The grammar of every sentence', 'Nothing'], 'correct' => 0],
+                ['content' => 'How does listening to incorrect answers again help?', 'answers' => ['Improve accuracy and listening response', 'Lower the score', 'Reduce motivation', 'Provide no benefit'], 'correct' => 0],
+                ['content' => 'What is the main idea of a listening passage?', 'answers' => ['The central topic or message', 'Every pronunciation detail', 'The first word only', 'The name of the narrator'], 'correct' => 0],
+                ['content' => 'What can improve listening accuracy?', 'answers' => ['Practicing regularly with different accents', 'Listening to only one recording', 'Ignoring unknown words', 'Guessing without listening'], 'correct' => 0],
             ],
         ],
     ],
@@ -400,10 +412,12 @@ $courses = [
             'title' => 'Writing Skills - Final Check',
             'duration_minutes' => 12,
             'questions' => [
-                ['content' => 'Khi viết, điều gì quan trọng nhất ở giai đoạn đầu?', 'answers' => ['Viết đúng cấu trúc câu', 'Viết thật dài', 'Không cần kiểm tra', 'Dùng từ khó nhất'], 'correct' => 0],
-                ['content' => 'Một đoạn văn tốt cần có gì?', 'answers' => ['Câu chủ đề và ý hỗ trợ', 'Chỉ một câu', 'Nhiều dấu chấm than', 'Không cần liên kết'], 'correct' => 0],
-                ['content' => 'Sửa lỗi ngữ pháp giúp gì?', 'answers' => ['Tăng độ chính xác', 'Làm bài dài hơn', 'Giảm điểm', 'Không cần thiết'], 'correct' => 0],
-                ['content' => 'Mục đích của review test là gì?', 'answers' => ['Cải thiện mạch văn và lỗi còn lại', 'Viết lại từ đầu mọi thứ', 'Không phải làm', 'Chỉ để xem từ vựng'], 'correct' => 0],
+                ['content' => 'What is most important in the early stage of writing?', 'answers' => ['Use correct sentence structure', 'Write as much as possible', 'Skip checking', 'Use the most difficult words'], 'correct' => 0],
+                ['content' => 'What should a good paragraph contain?', 'answers' => ['A topic sentence and supporting ideas', 'Only one sentence', 'Many exclamation marks', 'No connections'], 'correct' => 0],
+                ['content' => 'How does correcting grammar mistakes help?', 'answers' => ['Improve accuracy', 'Make writing longer', 'Lower the score', 'Provide no benefit'], 'correct' => 0],
+                ['content' => 'What is the purpose of a review test?', 'answers' => ['Improve coherence and remaining mistakes', 'Rewrite everything from the beginning', 'Do no work', 'Review vocabulary only'], 'correct' => 0],
+                ['content' => 'Which item best connects two related ideas?', 'answers' => ['A linking word such as “however” or “therefore”', 'A spelling mistake', 'A random image', 'An unfinished sentence'], 'correct' => 0],
+                ['content' => 'Why should you proofread a paragraph?', 'answers' => ['To find grammar and spelling mistakes', 'To remove every idea', 'To make it impossible to read', 'To add irrelevant details'], 'correct' => 0],
             ],
         ],
     ],
@@ -423,10 +437,12 @@ $courses = [
             'title' => 'Speaking Skills - Final Check',
             'duration_minutes' => 12,
             'questions' => [
-                ['content' => 'Speaking Skills tập trung vào điều gì?', 'answers' => ['Phản xạ và phát âm', 'Viết luận', 'Tính toán', 'Dịch tài liệu'], 'correct' => 0],
-                ['content' => 'Khi trả lời câu hỏi nói, nên làm gì?', 'answers' => ['Trả lời đủ ý và mở rộng', 'Chỉ nói 1 từ', 'Nghe rồi im lặng', 'Học thuộc nguyên văn'], 'correct' => 0],
-                ['content' => 'Role-play giúp ích gì?', 'answers' => ['Luyện tình huống thực tế', 'Giảm vốn từ', 'Không cần giao tiếp', 'Chỉ đọc sách'], 'correct' => 0],
-                ['content' => 'Tự nghe lại bài nói giúp gì?', 'answers' => ['Sửa phát âm và nhịp nói', 'Không có ích', 'Làm mất tự tin', 'Chỉ để chấm điểm'], 'correct' => 0],
+                ['content' => 'What does Speaking Skills focus on?', 'answers' => ['Response and pronunciation', 'Essay writing', 'Calculating', 'Translating documents'], 'correct' => 0],
+                ['content' => 'What should you do when answering a speaking question?', 'answers' => ['Answer fully and extend your response', 'Say only one word', 'Listen and remain silent', 'Memorize a script'], 'correct' => 0],
+                ['content' => 'How does role-play help?', 'answers' => ['Practice real-life situations', 'Reduce vocabulary', 'Avoid communication', 'Read books only'], 'correct' => 0],
+                ['content' => 'How does listening to your recorded speech help?', 'answers' => ['Improve pronunciation and speaking rhythm', 'Provide no benefit', 'Reduce confidence', 'Serve as a score only'], 'correct' => 0],
+                ['content' => 'Which habit can improve speaking fluency?', 'answers' => ['Practice speaking regularly', 'Speak only once per month', 'Avoid difficult topics forever', 'Memorize every sentence word by word'], 'correct' => 0],
+                ['content' => 'What should you do with unfamiliar pronunciation patterns?', 'answers' => ['Listen and practice them repeatedly', 'Ignore all feedback', 'Speak as quickly as possible', 'Avoid speaking English'], 'correct' => 0],
             ],
         ],
     ],
@@ -476,6 +492,9 @@ foreach ($courses as $course) {
     $summary['tests']++;
     echo '<p style="margin-left:20px">Test ready: ' . htmlspecialchars($course['test']['title']) . ' (ID ' . (int)$testId . ')</p>';
 
+    Database::queryCompatible($conn, "DELETE FROM answers WHERE question_id IN (SELECT id FROM questions WHERE test_id = '" . (int)$testId . "')");
+    Database::queryCompatible($conn, "DELETE FROM questions WHERE test_id = '" . (int)$testId . "'");
+
     foreach ($course['test']['questions'] as $order => $question) {
         $questionId = upsertQuestion($conn, $testId, [
             'content' => $question['content'],
@@ -493,6 +512,95 @@ foreach ($courses as $course) {
         replaceAnswers($conn, $questionId, $answers);
         $summary['answers'] += count($answers);
         echo '<p style="margin-left:40px">Question ready: ' . htmlspecialchars($question['content']) . '</p>';
+    }
+}
+
+$foundationQuizQuestions = [
+    1 => [
+        ['content' => 'What is the correct form: “She ___ to school every day”?', 'answers' => ['goes', 'go', 'went', 'going'], 'correct' => 0],
+        ['content' => 'What is the correct form: “They ___ English now”?', 'answers' => ['study', 'studies', 'are studying', 'studied'], 'correct' => 2],
+        ['content' => 'Choose the best synonym for “beautiful”.', 'answers' => ['Pretty', 'Ugly', 'Small', 'Bad'], 'correct' => 0],
+        ['content' => 'Complete the sentence: “I am interested ___ learning English.”', 'answers' => ['in', 'on', 'at', 'for'], 'correct' => 0],
+        ['content' => 'Which sentence is correct?', 'answers' => ['She does not like coffee.', 'She don’t like coffee.', 'She not like coffee.', 'She doesn’t likes coffee.'], 'correct' => 0],
+        ['content' => 'Which word completes: “My brother is ___ than me”?', 'answers' => ['taller', 'tall', 'tallest', 'more tall'], 'correct' => 0],
+    ],
+    2 => [
+        ['content' => 'How many skills are assessed in IELTS?', 'answers' => ['Four', 'One', 'Two', 'Ten'], 'correct' => 0],
+        ['content' => 'Which two techniques are commonly used in IELTS Reading?', 'answers' => ['Skimming and scanning', 'Drawing and painting', 'Singing and dancing', 'Typing and coding'], 'correct' => 0],
+        ['content' => 'What does skimming help you find?', 'answers' => ['The main idea', 'Every spelling mistake', 'A random answer', 'The last sentence only'], 'correct' => 0],
+        ['content' => 'Which section of IELTS involves speaking with an examiner?', 'answers' => ['Speaking', 'Listening', 'Reading', 'Writing'], 'correct' => 0],
+        ['content' => 'What should you do first in a Writing Task 1 question?', 'answers' => ['Analyze the information and overview', 'Write the conclusion only', 'Ignore the chart', 'Add personal opinions'], 'correct' => 0],
+        ['content' => 'What is a useful IELTS Speaking strategy?', 'answers' => ['Answer clearly and develop your ideas', 'Say only one word', 'Memorize unrelated text', 'Speak in a different language'], 'correct' => 0],
+    ],
+    3 => [
+        ['content' => 'Which sentence uses the present continuous correctly?', 'answers' => ['They are studying English.', 'They is study English.', 'They studies English now.', 'They be studying now.'], 'correct' => 0],
+        ['content' => 'Choose the correct past form: “Yesterday, I ___ home early.”', 'answers' => ['went', 'go', 'gone', 'going'], 'correct' => 0],
+        ['content' => 'Complete the question: “___ you live near here?”', 'answers' => ['Do', 'Does', 'Did', 'Are'], 'correct' => 0],
+        ['content' => 'Which word means the same as “happy”?', 'answers' => ['Joyful', 'Sad', 'Angry', 'Tired'], 'correct' => 0],
+        ['content' => 'Choose the correct plural form of “child”.', 'answers' => ['Children', 'Childs', 'Childes', 'Childern'], 'correct' => 0],
+        ['content' => 'Which phrase is useful for asking for directions?', 'answers' => ['How can I get to…?', 'I would like to cook.', 'Where is the weather?', 'It is difficult.'], 'correct' => 0],
+    ],
+    4 => [
+        ['content' => 'What does “fluent” mean?', 'answers' => ['Able to speak smoothly', 'Unable to read', 'Very quiet', 'Always silent'], 'correct' => 0],
+        ['content' => 'Which phrase is a linking word?', 'answers' => ['However', 'Breakfast', 'Yellow', 'Tomorrow'], 'correct' => 0],
+        ['content' => 'Choose the correct idiom for overcoming a problem.', 'answers' => ['Solve it', 'Ignore it forever', 'Make it worse', 'Close the book'], 'correct' => 0],
+        ['content' => 'What is a collocation?', 'answers' => ['A natural combination of words', 'An incorrect spelling', 'A type of picture', 'A telephone number'], 'correct' => 0],
+        ['content' => 'Which response gives a clear opinion?', 'answers' => ['I think this idea is effective.', 'Maybe.', 'Yes.', 'No.'], 'correct' => 0],
+        ['content' => 'What helps improve speaking fluency?', 'answers' => ['Regular speaking practice', 'Avoiding conversation', 'Memorizing unrelated lists', 'Reading only silently'], 'correct' => 0],
+    ],
+    5 => [
+        ['content' => 'What is skimming used for?', 'answers' => ['Finding the main idea quickly', 'Finding every name', 'Checking every comma', 'Listening to audio'], 'correct' => 0],
+        ['content' => 'What is scanning used for?', 'answers' => ['Finding specific information', 'Finding every meaning', 'Reading the whole text slowly', 'Writing a summary'], 'correct' => 0],
+        ['content' => 'What does “main idea” mean?', 'answers' => ['The central point of the passage', 'A minor example', 'The author’s signature', 'The final word'], 'correct' => 0],
+        ['content' => 'Which strategy helps with True/False/Not Given questions?', 'answers' => ['Compare statements with the passage', 'Use personal opinion', 'Guess every answer', 'Ignore the question'], 'correct' => 0],
+        ['content' => 'Why are keywords useful?', 'answers' => ['They help locate information', 'They hide the answer', 'They replace the passage', 'They make reading slower'], 'correct' => 0],
+        ['content' => 'How can timed reading practice help?', 'answers' => ['Improve reading speed', 'Remove all details', 'Reduce vocabulary', 'Stop comprehension'], 'correct' => 0],
+    ],
+    6 => [
+        ['content' => 'What should you listen for in a short conversation?', 'answers' => ['The purpose and key information', 'Every spelling error', 'The page number', 'The printed title'], 'correct' => 0],
+        ['content' => 'What are keywords in listening?', 'answers' => ['Important words that carry meaning', 'Unrelated sounds', 'Every pause', 'The last letter only'], 'correct' => 0],
+        ['content' => 'What can background noise make difficult?', 'answers' => ['Hearing the speaker clearly', 'Seeing the screen', 'Opening the test', 'Writing an essay'], 'correct' => 0],
+        ['content' => 'What does “Please repeat that” mean?', 'answers' => ['The speaker wants to hear it again', 'The speaker is leaving', 'The speaker understands clearly', 'The speaker wants a new topic'], 'correct' => 0],
+        ['content' => 'What should you do with numbers and dates?', 'answers' => ['Write them down quickly', 'Ignore them', 'Translate each letter', 'Guess their meaning'], 'correct' => 0],
+        ['content' => 'How can listening practice improve accuracy?', 'answers' => ['Repeat recordings and identify mistakes', 'Listen once and never review', 'Avoid listening to accents', 'Turn the volume down'], 'correct' => 0],
+    ],
+    7 => [
+        ['content' => 'What is usually included in a paragraph?', 'answers' => ['A topic sentence and supporting ideas', 'Only a heading', 'A list of random words', 'No complete sentences'], 'correct' => 0],
+        ['content' => 'What is the role of a topic sentence?', 'answers' => ['Introduce the main idea of the paragraph', 'End every essay', 'List references', 'Ask a question only'], 'correct' => 0],
+        ['content' => 'Which word connects an example to a point?', 'answers' => ['For example', 'However', 'Suddenly', 'Finally'], 'correct' => 0],
+        ['content' => 'Why should you proofread your writing?', 'answers' => ['To find grammar and spelling mistakes', 'To remove every idea', 'To make the text longer', 'To change the topic'], 'correct' => 0],
+        ['content' => 'What makes a sentence clear?', 'answers' => ['Correct structure and one clear idea', 'Many difficult words', 'Unrelated phrases', 'No punctuation'], 'correct' => 0],
+        ['content' => 'What helps improve paragraph coherence?', 'answers' => ['Using linking words and logical order', 'Adding random ideas', 'Repeating every sentence', 'Removing the topic sentence'], 'correct' => 0],
+    ],
+    8 => [
+        ['content' => 'What is a good way to improve pronunciation?', 'answers' => ['Listen and repeat words regularly', 'Read only silently', 'Avoid difficult sounds', 'Speak as fast as possible'], 'correct' => 0],
+        ['content' => 'Why is a role-play useful?', 'answers' => ['It practices real-life communication', 'It replaces every lesson', 'It tests only grammar', 'It prevents speaking'], 'correct' => 0],
+        ['content' => 'What should you do before answering a speaking question?', 'answers' => ['Organize a brief main idea', 'Stay completely silent', 'Write an entire essay', 'Leave the conversation'], 'correct' => 0],
+        ['content' => 'How can recording yourself help?', 'answers' => ['It lets you review pronunciation and rhythm', 'It makes speaking impossible', 'It hides all mistakes', 'It removes fluency practice'], 'correct' => 0],
+        ['content' => 'Which answer expands an idea clearly?', 'answers' => ['I enjoy reading because it helps me relax.', 'Yes.', 'No.', 'Reading.'], 'correct' => 0],
+        ['content' => 'What is useful for speaking fluency?', 'answers' => ['Practicing common topics regularly', 'Avoiding every conversation', 'Memorizing unrelated scripts', 'Stopping after every word'], 'correct' => 0],
+    ],
+];
+
+foreach ($foundationQuizQuestions as $testId => $questions) {
+    Database::queryCompatible($conn, "DELETE FROM answers WHERE question_id IN (SELECT id FROM questions WHERE test_id = '" . (int)$testId . "')");
+    Database::queryCompatible($conn, "DELETE FROM questions WHERE test_id = '" . (int)$testId . "'");
+
+    foreach ($questions as $order => $question) {
+        $questionId = upsertQuestion($conn, $testId, [
+            'content' => $question['content'],
+            'order_index' => $order + 1,
+        ]);
+        $answers = [];
+        foreach ($question['answers'] as $idx => $answerText) {
+            $answers[] = [
+                'content' => $answerText,
+                'is_correct' => $idx === (int)$question['correct'] ? 1 : 0,
+            ];
+        }
+        replaceAnswers($conn, $questionId, $answers);
+        $summary['questions']++;
+        $summary['answers'] += count($answers);
     }
 }
 

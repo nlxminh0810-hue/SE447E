@@ -3,6 +3,9 @@
 
 <div class="dashboard-layout">
     <div class="dashboard-container lesson-view-page">
+        <?php if (isset($_GET['completed'])): ?>
+            <p class="lesson-support-success">Bài học đã được đánh dấu hoàn thành.</p>
+        <?php endif; ?>
         <section class="lesson-view-topbar">
             <a href="?controller=lesson&action=index&course_id=<?php echo (int)($lesson['course_id'] ?? 1); ?>" class="back-link">← Quay lại lộ trình</a>
             <div class="lesson-view-status">Bài <?php echo (int)($lesson['order_index'] ?? 1); ?></div>
@@ -69,8 +72,18 @@
                         $currentIndex = null;
                         foreach ($lessons as $lessonIndex => $item) if (!empty($item['id']) && (int)$item['id'] === (int)$lesson['id']) { $currentIndex = $lessonIndex; break; }
                         $nextLesson = ($currentIndex !== null && isset($lessons[$currentIndex + 1])) ? $lessons[$currentIndex + 1] : null;
+                        if (empty($_SESSION['lesson_complete_csrf'])) { $_SESSION['lesson_complete_csrf'] = bin2hex(random_bytes(32)); }
                     ?>
                     <a href="?controller=course&action=detail&course=<?php echo urlencode(get_course_slug_for_lesson($lesson['course_id'] ?? 0)); ?>" class="btn btn-primary">Thông tin khóa học</a>
+                    <?php if (!empty($isLessonCompleted)): ?>
+                        <button type="button" class="btn btn-success" disabled>Đã hoàn thành</button>
+                    <?php else: ?>
+                        <form method="post" action="?controller=lesson&action=complete" style="display:inline">
+                            <input type="hidden" name="lesson_id" value="<?php echo (int)$lesson['id']; ?>">
+                            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['lesson_complete_csrf']); ?>">
+                            <button type="submit" class="btn btn-success">Hoàn thành bài học</button>
+                        </form>
+                    <?php endif; ?>
                     <?php if ($nextLesson): ?>
                         <a href="?controller=lesson&action=view&id=<?php echo (int)$nextLesson['id']; ?>" class="btn btn-secondary">Bài tiếp theo</a>
                     <?php else: ?>
@@ -83,9 +96,9 @@
                 <div class="lesson-progress-card">
                     <h3>Tiến trình</h3>
                     <div class="progress-track">
-                        <div class="progress-fill" style="width: <?php echo (int)($lesson['progress'] ?? 0); ?>%;"></div>
+                        <div class="progress-fill" style="width: <?php echo (int)$courseProgress; ?>%;"></div>
                     </div>
-                    <p><?php echo (int)($lesson['progress'] ?? 0); ?>% hoàn thành</p>
+                    <p><?php echo (int)$completedLessonCount; ?>/<?php echo count($lessons); ?> bài học · <?php echo (int)$courseProgress; ?>% hoàn thành</p>
                 </div>
 
                 <div class="lesson-sidebar-card">

@@ -1827,13 +1827,13 @@ body.with-sidebar {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    border: 12px solid rgba(74, 144, 226, 0.18);
     display: grid;
     place-items: center;
     color: #4a90e2;
     font-size: 2rem;
     font-weight: 800;
-    background: white;
+    background: radial-gradient(closest-side, white calc(100% - 12px), transparent 0),
+        conic-gradient(#4a90e2 var(--progress), rgba(74, 144, 226, 0.18) 0);
 }
 
 .lesson-hero-stats {
@@ -1918,6 +1918,10 @@ body.with-sidebar {
     background: #f3f7ff;
     border-color: #cfe0ff;
     transform: translateX(2px);
+}
+
+.lesson-step.completed .step-badge {
+    background: #22a06b;
 }
 
 .step-badge {

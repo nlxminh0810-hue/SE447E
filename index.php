@@ -93,19 +93,6 @@ switch($controller) {
         $action = isset($_GET['action']) ? $_GET['action'] : 'index';
         if ($action === 'update') {
             $profileController->updateProfile();
-        } else {
-            $profileController->showProfile();
-        }
-        break;
-    }
-
-    case 'setting': {
-        Auth::requireLogin();
-        require_once 'Model/ProfileController.php';
-        $profileController = new ProfileController();
-        $action = isset($_GET['action']) ? $_GET['action'] : 'index';
-        if ($action === 'update') {
-            $profileController->updateProfile();
         } elseif ($action === 'password') {
             $profileController->updatePassword();
         } else {

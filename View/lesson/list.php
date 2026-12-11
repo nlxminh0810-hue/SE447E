@@ -19,13 +19,13 @@
             </div>
 
             <div class="lesson-hero-progress">
-                <div class="lesson-progress-ring">
-                    <span><?php echo (int)($currentLesson['progress'] ?? 0); ?>%</span>
+                <div class="lesson-progress-ring" style="--progress: <?php echo (int)$courseProgress; ?>%;">
+                    <span><?php echo (int)$courseProgress; ?>%</span>
                 </div>
                 <div class="lesson-hero-stats">
                     <div>
-                        <strong><?php echo count($lessons ?? []); ?></strong>
-                        <span>Bài học</span>
+                        <strong><?php echo (int)$completedLessonCount; ?>/<?php echo count($lessons ?? []); ?></strong>
+                        <span>Bài học hoàn thành</span>
                     </div>
                     <div>
                         <strong><?php echo htmlspecialchars($currentLesson['duration'] ?? ''); ?></strong>
@@ -40,7 +40,7 @@
                 <h2>Lộ trình bài học</h2>
                 <div class="lesson-steps">
                     <?php foreach ($lessons as $lesson): ?>
-                        <a class="lesson-step <?php echo ((int)($lesson['id'] ?? 0) === (int)($currentLesson['id'] ?? 0)) ? 'active' : ''; ?>" href="<?php echo !empty($lesson['id']) ? '?controller=lesson&action=view&id=' . (int)$lesson['id'] : '#lesson-content'; ?>">
+                        <a class="lesson-step <?php echo !empty($lesson['is_completed']) ? 'completed' : ''; ?> <?php echo ((int)($lesson['id'] ?? 0) === (int)($currentLesson['id'] ?? 0)) ? 'active' : ''; ?>" href="<?php echo !empty($lesson['id']) ? '?controller=lesson&action=view&id=' . (int)$lesson['id'] : '#lesson-content'; ?>">
                             <span class="step-badge"><?php echo (int)($lesson['order_index'] ?? 1); ?></span>
                             <span>
                                 <strong><?php echo htmlspecialchars($lesson['title']); ?></strong>
@@ -67,15 +67,15 @@
                 <div class="lesson-highlight-grid">
                     <div class="lesson-highlight-box">
                         <span>Tiến độ</span>
-                        <strong><?php echo (int)($currentLesson['progress'] ?? 0); ?>%</strong>
+                        <strong><?php echo (int)$courseProgress; ?>%</strong>
                     </div>
                     <div class="lesson-highlight-box">
                         <span>Phần học</span>
-                        <strong>4 mục</strong>
+                        <strong><?php echo (int)$completedLessonCount; ?>/<?php echo count($lessons); ?></strong>
                     </div>
                     <div class="lesson-highlight-box">
                         <span>Trạng thái</span>
-                        <strong>Đang học</strong>
+                        <strong><?php echo !empty($currentLesson['is_completed']) ? 'Đã hoàn thành' : 'Đang học'; ?></strong>
                     </div>
                 </div>
 

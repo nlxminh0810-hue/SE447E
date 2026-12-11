@@ -3,7 +3,7 @@
 $currentController = isset($_GET['controller']) ? $_GET['controller'] : '';
 $currentAction = isset($_GET['action']) ? $_GET['action'] : '';
 $learningPathUrl = '?controller=course&action=list';
-$learningPathLabel = 'Chọn khóa học';
+$learningPathLabel = 'Learning';
 if (Auth::isLoggedIn()) {
     $sidebarUserId = (int)(Auth::getUser()['id'] ?? 0);
     if ($sidebarUserId > 0) {
@@ -16,7 +16,7 @@ if (Auth::isLoggedIn()) {
         $sidebarEnrollment = $sidebarDb->getData();
         if (!empty($sidebarEnrollment['course_id'])) {
             $learningPathUrl = '?controller=lesson&action=index&course_id=' . (int)$sidebarEnrollment['course_id'];
-            $learningPathLabel = 'Tiếp tục học';
+            $learningPathLabel = 'Learning';
         }
     }
 }
@@ -39,7 +39,6 @@ if (Auth::isTeacher()) {
 
 $userMenuItems = [
     ['icon' => '👤', 'label' => 'Profile', 'controller' => 'profile', 'action' => ''],
-    ['icon' => '⚙️', 'label' => 'Setting', 'controller' => 'setting', 'action' => ''],
 ];
 ?>
 

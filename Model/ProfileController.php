@@ -38,7 +38,7 @@ class ProfileController {
     public function updateProfile() {
         Auth::requireLogin();
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: ?controller=setting');
+            header('Location: ?controller=profile');
             exit();
         }
 
@@ -93,14 +93,14 @@ class ProfileController {
             $_SESSION['account_notice'] = ['type' => 'error', 'message' => $error];
         }
 
-        header('Location: ?controller=setting');
+        header('Location: ?controller=profile');
         exit();
     }
 
     public function updatePassword() {
         Auth::requireLogin();
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: ?controller=setting');
+            header('Location: ?controller=profile');
             exit();
         }
 
@@ -128,7 +128,7 @@ class ProfileController {
         }
 
         $_SESSION['account_notice'] = $message;
-        header('Location: ?controller=setting#password');
+        header('Location: ?controller=profile#password');
         exit();
     }
 }

@@ -13,7 +13,7 @@
             </div>
             <div class="quiz-header-timer">
                 <div class="timer-display" id="quizTimer"><?php echo str_pad((string)(int)($quiz['duration_minutes'] ?? 15), 2, '0', STR_PAD_LEFT); ?>:00</div>
-                <div class="timer-label">Hết giờ</div>
+                <div class="timer-label">Time Left</div>
             </div>
         </section>
 
@@ -21,7 +21,7 @@
         <div class="quiz-container">
             <!-- Question Navigator Sidebar -->
             <aside class="quiz-navigator">
-                <h3>Danh sách câu hỏi</h3>
+                <h3>Question List</h3>
                 <div class="question-grid">
                     <?php $questionNumber = 1; ?>
                     <?php foreach ($questions as $qId => $question): ?>
@@ -36,11 +36,11 @@
                 <div class="quiz-status">
                     <div class="status-item">
                         <span class="status-dot answered"></span>
-                        <span>Đã làm</span>
+                        <span>Answered</span>
                     </div>
                     <div class="status-item">
                         <span class="status-dot unanswered"></span>
-                        <span>Chưa làm</span>
+                        <span>Unanswered</span>
                     </div>
                 </div>
             </aside>
@@ -53,7 +53,7 @@
                 <?php foreach ($questions as $qId => $question): ?>
                     <section class="quiz-question" data-question-id="<?php echo (int)$qId; ?>">
                         <div class="question-header">
-                            <span class="question-number">Câu <?php echo (int)$questionNumber; ?> / <?php echo count($questions); ?></span>
+                            <span class="question-number">Question <?php echo (int)$questionNumber; ?> / <?php echo count($questions); ?></span>
                         </div>
                         <h3 class="question-text"><?php echo htmlspecialchars($question['question']); ?></h3>
                         
@@ -78,8 +78,8 @@
 
                 <!-- Submit Button -->
                 <div class="quiz-actions">
-                    <button type="submit" class="btn btn-success">Nộp bài kiểm tra</button>
-                    <a href="?controller=test&action=list" class="btn btn-secondary">Quay lại danh sách</a>
+                    <button type="submit" class="btn btn-success">Submit Quiz</button>
+                    <a href="?controller=test&action=list" class="btn btn-secondary">Back to Quiz List</a>
                 </div>
             </form>
         </div>
@@ -108,7 +108,7 @@ function updateTimer() {
         setTimeout(updateTimer, 1000);
     } else {
         // Auto submit when time runs out
-        alert('Hết giờ! Bài kiểm tra sẽ được nộp tự động.');
+        alert('Time is up! Your quiz will be submitted automatically.');
         document.getElementById('quizForm').submit();
     }
 }

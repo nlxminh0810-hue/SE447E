@@ -203,6 +203,18 @@ function get_lesson_by_id($lessonId) {
     return null;
 }
 
+function get_completed_lesson_ids($userId, $courseId) {
+    global $db;
+    $userId = (int)$userId;
+    $courseId = (int)$courseId;
+    $db->execute("SELECT lp.lesson_id FROM lesson_progress lp JOIN lessons l ON l.id=lp.lesson_id WHERE lp.user_id='{$userId}' AND l.course_id='{$courseId}' AND lp.completed=1");
+    $completedIds = [];
+    while ($row = $db->getData()) {
+        $completedIds[(int)$row['lesson_id']] = true;
+    }
+    return $completedIds;
+}
+
 $action = isset($_GET['action']) ? $_GET['action'] : 'index';
 
 switch($action) {
@@ -244,7 +256,24 @@ switch($action) {
                 header('Location: ?controller=course&action=detail&course=toeic');
                 exit;
             }
+            $completedLessonIds = get_completed_lesson_ids((int)$userId, $courseId);
+            $completedLessonCount = 0;
+            foreach ($lessons as &$courseLesson) {
+                $courseLesson['is_completed'] = !empty($courseLesson['id']) && isset($completedLessonIds[(int)$courseLesson['id']]);
+                $courseLesson['progress'] = $courseLesson['is_completed'] ? 100 : 0;
+                if ($courseLesson['is_completed']) {
+                    $completedLessonCount++;
+                }
+            }
+            unset($courseLesson);
+            $courseProgress = (int)round(($completedLessonCount / count($lessons)) * 100);
             $currentLesson = $lessons[0];
+            foreach ($lessons as $courseLesson) {
+                if (empty($courseLesson['is_completed'])) {
+                    $currentLesson = $courseLesson;
+                    break;
+                }
+            }
             require_once 'View/lesson/list.php';
         break;
     }
@@ -271,6 +300,23 @@ switch($action) {
         if (!$courseModel->isEnrolled($userId, $lesson['course_id'])) {
                 header('Location: ' . get_course_lesson_url($lesson['course_id']));
                 exit;
+        }
+        $completedLessonIds = get_completed_lesson_ids((int)$userId, (int)$lesson['course_id']);
+        $completedLessonCount = 0;
+        foreach ($lessons as &$courseLesson) {
+            $courseLesson['is_completed'] = !empty($courseLesson['id']) && isset($completedLessonIds[(int)$courseLesson['id']]);
+            $courseLesson['progress'] = $courseLesson['is_completed'] ? 100 : 0;
+            if ($courseLesson['is_completed']) {
+                $completedLessonCount++;
+            }
+        }
+        unset($courseLesson);
+        $courseProgress = count($lessons) > 0 ? (int)round(($completedLessonCount / count($lessons)) * 100) : 0;
+        foreach ($lessons as $courseLesson) {
+            if ((int)($courseLesson['id'] ?? 0) === $lessonId) {
+                $lesson = $courseLesson;
+                break;
+            }
         }
         $supportSent = isset($_GET['support_sent']);
         $supportError = '';
@@ -302,6 +348,9 @@ switch($action) {
         $lessonSupportToken = $_SESSION['lesson_support_csrf'];
         $db->execute("SELECT sr.*,u.full_name teacher_name,(SELECT message FROM teacher_support_messages WHERE request_id=sr.id ORDER BY id DESC LIMIT 1) last_message FROM teacher_support_requests sr JOIN users u ON u.id=sr.teacher_id WHERE sr.student_id='".(int)$userId."' AND sr.lesson_id='{$lessonId}' ORDER BY sr.updated_at DESC");
         $lessonSupportRequests=[]; while($supportRow=$db->getData()){$lessonSupportRequests[]=$supportRow;}
+        require_once 'Model/LessonModel.php';
+        $lessonModel = new LessonModel($db);
+        $isLessonCompleted = !empty($lesson['is_completed']);
         require_once 'View/lesson/view.php';
         break;
     }
@@ -309,7 +358,27 @@ switch($action) {
     // Hoàn thành bài học
     case 'complete': {
         $lessonId = isset($_POST['lesson_id']) ? (int)$_POST['lesson_id'] : 0;
-        // TODO: Đánh dấu bài học hoàn thành
+        $lesson = get_lesson_by_id($lessonId);
+        if (!$lesson) {
+            header('Location: ?controller=course');
+            exit;
+        }
+        if (!hash_equals($_SESSION['lesson_complete_csrf'] ?? '', (string)($_POST['csrf_token'] ?? ''))) {
+            http_response_code(400);
+            die('Phiên biểu mẫu đã hết hạn. Hãy tải lại trang rồi thử lại.');
+        }
+        require_once 'Model/CourseModel.php';
+        $courseModel = new CourseModel($db);
+        $userId = (int)($_SESSION['user']['id'] ?? 0);
+        if (!$courseModel->isEnrolled($userId, (int)$lesson['course_id'])) {
+            header('Location: ?controller=course');
+            exit;
+        }
+        require_once 'Model/LessonModel.php';
+        $lessonModel = new LessonModel($db);
+        $lessonModel->completeLesson($userId, $lessonId);
+        header('Location: ?controller=lesson&action=view&id=' . $lessonId . '&completed=1');
+        exit;
         break;
     }
 }

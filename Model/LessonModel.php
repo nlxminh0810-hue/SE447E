@@ -57,11 +57,26 @@ class LessonModel {
 
     // Đánh dấu bài học hoàn thành
     public function completeLesson($userId, $lessonId) {
+        $userId = (int)$userId;
+        $lessonId = (int)$lessonId;
+        $existing = $this->db->getDataWhere(
+            'lesson_progress',
+            "user_id = '{$userId}' AND lesson_id = '{$lessonId}'"
+        );
+        $completedAt = date('Y-m-d H:i:s');
+        if (!empty($existing)) {
+            return $this->db->update(
+                'lesson_progress',
+                ['completed' => 1, 'completed_at' => $completedAt],
+                "user_id = '{$userId}' AND lesson_id = '{$lessonId}'"
+            );
+        }
+
         $data = [
             'user_id' => $userId,
             'lesson_id' => $lessonId,
             'completed' => 1,
-            'completed_at' => date('Y-m-d H:i:s')
+            'completed_at' => $completedAt,
         ];
         return $this->db->insert('lesson_progress', $data);
     }

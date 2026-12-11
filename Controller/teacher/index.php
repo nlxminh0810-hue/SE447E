@@ -32,7 +32,7 @@ switch ($action) {
         break;
 
     case 'students':
-        $db->execute("SELECT u.id,u.full_name,u.email,c.title course_title,e.status,e.enrolled_at,(SELECT COUNT(*) FROM lesson_progress lp JOIN lessons l ON l.id=lp.lesson_id WHERE lp.user_id=u.id AND lp.completed=1 AND l.course_id=c.id) completed_lessons,(SELECT COUNT(*) FROM lessons l WHERE l.course_id=c.id AND l.status=1) total_lessons,(SELECT ROUND(AVG(tr.score),1) FROM test_results tr JOIN tests t ON t.id=tr.test_id WHERE tr.user_id=u.id AND t.course_id=c.id) avg_score FROM course_enrollments e JOIN users u ON u.id=e.user_id JOIN courses c ON c.id=e.course_id WHERE c.teacher_id='{$teacherId}' AND e.status IN ('active','completed') ORDER BY c.title,u.full_name");
+        $db->execute("SELECT u.id,u.full_name,u.email,c.title course_title,e.status,e.enrolled_at,(SELECT COUNT(DISTINCT l.id) FROM lesson_progress lp JOIN lessons l ON l.id=lp.lesson_id WHERE lp.user_id=u.id AND lp.completed=1 AND l.course_id=c.id) completed_lessons,(SELECT COUNT(*) FROM lessons l WHERE l.course_id=c.id AND l.status=1) total_lessons,(SELECT ROUND(AVG(tr.score),1) FROM test_results tr JOIN tests t ON t.id=tr.test_id WHERE tr.user_id=u.id AND t.course_id=c.id) avg_score FROM course_enrollments e JOIN users u ON u.id=e.user_id JOIN courses c ON c.id=e.course_id WHERE c.teacher_id='{$teacherId}' AND e.status IN ('active','completed') ORDER BY c.title,u.full_name");
         $students = [];
         while ($row = $db->getData()) { $students[] = $row; }
         require 'View/teacher/students.php';
@@ -72,6 +72,37 @@ switch ($action) {
         }
         require 'View/teacher/test_form.php';
         break;
+
+    case 'delete_test':
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            die('Method not allowed');
+        }
+        if (!hash_equals($_SESSION['teacher_csrf'] ?? '', (string)($_POST['csrf_token'] ?? ''))) {
+            http_response_code(400);
+            die('Phiên biểu mẫu hết hạn. Hãy tải lại trang và thử lại.');
+        }
+        $test = $ownedTest($_POST['id'] ?? 0);
+        if (!$test) {
+            http_response_code(404);
+            die('Không tìm thấy bài kiểm tra trong khóa học bạn phụ trách.');
+        }
+
+        $testId = (int)$test['id'];
+        $db->execute("SELECT id FROM questions WHERE test_id='{$testId}'");
+        $questionIds = [];
+        while ($question = $db->getData()) {
+            $questionIds[] = (int)$question['id'];
+        }
+        foreach ($questionIds as $questionId) {
+            $db->delete('answers', "question_id='{$questionId}'");
+        }
+        $db->delete('questions', "test_id='{$testId}'");
+        $db->delete('test_results', "test_id='{$testId}'");
+        $db->delete('tests', "id='{$testId}'");
+
+        header('Location: ?controller=teacher&action=tests');
+        exit;
 
     case 'questions':
         $test = $ownedTest($_GET['test_id'] ?? 0);
